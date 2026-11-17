@@ -1,5 +1,5 @@
 import polars as pl
-from typing import List, Tuple
+from typing import List, Tuple, Optional
 from tgalpha.stats_tests import (
     bootstrap_confidence_interval,
     wilcoxon_test,
@@ -15,6 +15,7 @@ def aggregate_per_symbol(
     min_trades: int = 10,
     compute_statistics: bool = True,
     confidence_level: float = 0.95,
+    sort_by: Optional[List[str]] = None,
 ) -> pl.DataFrame:
     """Aggregate returns per symbol and rank them with statistical tests.
 
@@ -23,9 +24,10 @@ def aggregate_per_symbol(
         min_trades: Minimum number of observations required to include a symbol
         compute_statistics: Whether to compute bootstrap CIs and significance tests
         confidence_level: Confidence level for bootstrap intervals (default 0.95)
+        sort_by: Columns to sort descending by (default: median_return, win_rate, avg_return)
 
     Returns:
-        DataFrame with aggregated statistics, sorted by median_return, win_rate, avg_return
+        DataFrame with aggregated statistics, sorted by sort_by columns
 
         Columns include:
         - Basic stats: n, median_return, avg_return, win_rate, std
@@ -37,16 +39,17 @@ def aggregate_per_symbol(
           * p_value_corrected: Benjamini-Hochberg corrected p-value
           * significant: Boolean indicating statistical significance after correction
           * effect_size: Cohen's d effect size
-          * sharpe: Sharpe ratio (annualized, assuming 1 trade/year)
+          * sharpe: Per-window Sharpe ratio
     """
-    # Create DataFrame from rows
+    # Create DataFrame from rows with explicit schema and deduplicate (symbol, year)
     df = pl.DataFrame(
         {
             "symbol": [r[0] for r in rows],
             "year": [r[1] for r in rows],
             "ret": [r[2] for r in rows],
-        }
-    )
+        },
+        schema={"symbol": pl.String, "year": pl.Int64, "ret": pl.Float64},
+    ).unique(subset=["symbol", "year"], keep="first", maintain_order=True)
 
     # Aggregate by symbol
     by_sym = df.group_by("symbol").agg(
@@ -94,7 +97,7 @@ def aggregate_per_symbol(
 
             # Effect size and risk-adjusted return
             effect_size = compute_effect_size(symbol_returns)
-            sharpe = sharpe_ratio(symbol_returns, risk_free_rate=0.0)
+            sharpe = sharpe_ratio(symbol_returns)
 
             median_ci_lower.append(med_lower)
             median_ci_upper.append(med_upper)
@@ -126,5 +129,9 @@ def aggregate_per_symbol(
             ]
         )
 
-    # Sort by median_return, win_rate, avg_return (all descending)
-    return by_sym.sort(["median_return", "win_rate", "avg_return"], descending=[True, True, True])
+    # Sort by requested columns (all descending)
+    sort_cols = sort_by if sort_by else ["median_return", "win_rate", "avg_return"]
+    valid_sort_cols = [c for c in sort_cols if c in by_sym.columns]
+    if valid_sort_cols:
+        return by_sym.sort(valid_sort_cols, descending=[True] * len(valid_sort_cols))
+    return by_sym

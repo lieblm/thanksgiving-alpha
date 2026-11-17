@@ -1,11 +1,11 @@
 universe: nasdaq100
 index_symbols: ["^NDX", "QQQ"]
 start_year: 2000
-end_year: 2024
+end_year: 2025
 holiday: US_THANKSGIVING
 window:
   days_before: 3
-  days_after: 4
+  days_after: 2
   include_open_before: true
   include_close_after: true
 session:

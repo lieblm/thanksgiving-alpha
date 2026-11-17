@@ -1,183 +1,47 @@
-# Santa Claus Rally: Executive Summary
+# Executive Summary: Santa Claus Rally Analysis (2000–2025)
 
-*Statistically significant after Benjamini-Hochberg FDR correction (α=0.05)*
-
----
-
-## Statistically Significant Winners
-
-### DIS (Walt Disney) ⭐
-- **Median Return:** +2.55%
-- **Win Rate:** 72% (18 of 25 years)
-- **p-value:** 0.037 (significant after correction)
-- **Sharpe Ratio:** 0.631
-- **Sector:** Consumer Discretionary
-
-### JPM (JPMorgan Chase) ⭐
-- **Median Return:** +1.97%
-- **Win Rate:** 72% (18 of 25 years)
-- **p-value:** 0.037 (significant after correction)
-- **Sharpe Ratio:** 0.641
-- **Sector:** Financials
-
-**Key Finding:** These are the **only two stocks** across all three indices that pass rigorous statistical testing with multiple testing correction.
+**Period:** 26 years (2000–2025, extending through Jan 5, 2026)  
+**Window:** Last 5 trading days of calendar year + first 2 trading days of new year (`days_before=5, days_after=2`)  
+**Universes:** DJIA (30), NASDAQ-100 (98), S&P 500 (269) — 244 unique ranked stocks (`min_trades=15`), 8,742 observations
 
 ---
 
-## Pattern Strength by Index
+## 🎯 Key Takeaways
 
-**Positive Median Returns:**
-- DJIA: 86.7% (26 of 30 stocks)
-- NASDAQ-100: 72.6% (53 of 73 stocks)
-- S&P 500: 81.7% (187 of 229 stocks)
-
-**Broad-Based Effect:** Over 80% of stocks show positive median returns in DJIA and S&P 500, suggesting widespread year-end optimism, but concentrated statistical significance.
-
----
-
-## Top 5 Performers by Index
-
-### DJIA Top 5
-1. **DIS** +2.55% (72% win, p=0.037***)
-2. **JPM** +1.97% (72% win, p=0.037***)
-3. CSCO +1.69% (64% win)
-4. CAT +1.54% (60% win)
-5. INTC +1.49% (56% win)
-
-### NASDAQ-100 Top 5
-1. MU +3.69% (64% win)
-2. ON +2.44% (68% win)
-3. LULU +2.39% (61% win)
-4. AMAT +2.05% (68% win)
-5. CHTR +1.72% (73% win)
-
-### S&P 500 Top 5
-1. CF +3.84% (70% win)
-2. MU +3.69% (64% win)
-3. WMB +3.24% (72% win)
-4. SCHW +3.08% (68% win)
-5. FCX +2.98% (64% win)
+1. **DJIA Houses All 7 BH-Significant Winners (`24.1%` of DJIA):** Following NYSE Rule 7.2 calendar precision (`sunday_to_monday`) over 26 years, **7 of 29 ranked DJIA constituents** achieve Benjamini-Hochberg FDR significance ($q < 0.05$):
+   - **`DIS`** (`+2.32%` med, 73.1% WR, $q=0.0257$, Sharpe 0.627)
+   - **`JPM`** (`+2.13%` med, 73.1% WR, $q=0.0257$, Sharpe **0.648**)
+   - **`V`** (`+1.28%` med, **77.8% WR**, `n=18`, $q=0.0489$, Sharpe 0.597)
+   - **`CVX`** (`+1.27%` med, 76.9% WR, $q=0.0489$, Sharpe 0.453)
+   - **`VZ`** (`+1.19%` med, 61.5% WR, $q=0.0489$, Sharpe 0.545)
+   - **`MRK`** (`+1.03%` med, 73.1% WR, $q=0.0489$, Sharpe 0.445)
+   - **`WMT`** (`+0.85%` med, 76.9% WR, $q=0.0489$, Sharpe 0.387)
+2. **Strong Broad Index & EW Portfolio Seasonal Edge:** Both DJIA EW (`+0.90%` med, `+1.10%` mean, **`80.8%` WR**, **`p = 0.0088`**) and S&P 500 EW (`+0.87%` med, `+0.93%` mean, **`80.8%` WR**, **`p = 0.0167`**) are statistically significant, alongside `^DJI` (`p = 0.0179`), `^GSPC` (`p = 0.0355`), and `SPY` (`p = 0.0279`). DJIA EW also delivers highly significant alpha vs `^DJI` (`73.1%` beat rate, **`p = 0.0006`**).
+3. **2025 Standalone Proof (`2025-12-24 → 2026-01-05`):** Even though `SPY` (`-0.03%`), `^GSPC` (`-0.04%`), and `^NDX` (`-0.71%`) slipped negative, **all 7 of the 7 BH-significant DJIA stocks delivered positive gains (`100%` win rate, average `+2.40%`, median `+1.63%`)**, led by `CVX` (`+8.96%`), `JPM` (`+2.39%`), and `MRK` (`+1.96%`).
 
 ---
 
-## Sector Winners
+## 📊 Index & Portfolio Results (2000–2025)
 
-**1. Financials** 🏦
-- JPM, SCHW, COF, AXP all in top performers
-- Payment networks and diversified banks dominate
-- Year-end portfolio rebalancing drives demand
+| Index | Ranked / Total | Pos. Medians | EW Med / Mean | EW WR (`p_wilcox`) | BH-Sig ($q < 0.05$) | Benchmark Med (`p`) | EW Alpha vs Index (`p`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
+| **DJIA** | 29 / 30 | 79.3% (23/29) | **+0.90%** / +1.10% | **80.8%** (**0.0088**) | **7 (24.1%)** | `^DJI` +0.97% (**0.0179**) | +0.19% (73.1%, **0.0006**) |
+| **NASDAQ-100** | 72 / 98 | 69.4% (50/72) | +0.79% / +1.09% | 73.1% (0.0553) | 0 | `^NDX` +0.76% (0.1135) | +0.18% (53.8%, 0.3264) |
+| **S&P 500** | 227 / 269 | 74.4% (169/227) | **+0.87%** / +0.93% | **80.8%** (**0.0167**) | 0 | `^GSPC` +0.94% (**0.0355**) | +0.14% (61.5%, 0.1638) |
 
-**2. Semiconductors** 💻
-- MU, AMAT, INTC show strong patterns
-- Memory and equipment stocks benefit
-- Tech sector optimism for next year
-
-**3. Consumer Discretionary** 🛒
-- DIS (statistically significant), LULU, ROST
-- Holiday sentiment and retail strength
-- Entertainment and specialty retail lead
-
-**4. Energy** ⚡
-- WMB, VLO, FCX, DVN in S&P 500 top 10
-- Commodity exposure and year-end positioning
+*Note: `KMI` (`n=15`, +2.31%, 86.7% WR, Sharpe 0.802), `MU` (+3.60% med, Sharpe 0.501), `WMB` (+3.20%, Sharpe 0.598), and `COF` (+2.45%, Sharpe 0.571) also rank strongly in S&P 500/NASDAQ-100 without clearing 227-test/72-test FDR ($q=0.0959$ in S&P 500).*
 
 ---
 
-## Why DJIA Shows Significance (Others Don't)
+## 📈 2025 Standalone Results & 2026–2027 Outlook
 
-1. **Multiple Testing Penalty:** DJIA tests 30 stocks vs. 73 (NASDAQ) or 229 (S&P), making statistical significance easier to achieve
-2. **Sample Composition:** Large-cap value stocks more suitable for year-end positioning
-3. **Sector Mix:** DJIA's financials and consumer discretionary align with Santa Rally thesis
-4. **Lower Volatility:** DIS and JPM show consistent returns with favorable risk profiles
+- **2025 Recap (`2025-12-24 → 2026-01-05`):**
+  - **DJIA:** EW `+1.57%` (`+0.58%` med, `56.7%` WR), `^DJI +1.14%`. Top: `INTC +11.94%`, `NKE +9.60%`, `CVX +8.96%`, `DOW +8.50%`, `CAT +5.74%`.
+  - **NASDAQ-100:** EW `+0.35%` (`-0.25%` med, `47.4%` WR), `^NDX -0.71%`. Top: `ASML +15.89%`, `MU +12.33%`, `INTC +11.94%`. Bottom: `PLTR -9.90%`, `TSLA -7.54%`.
+  - **S&P 500:** EW `+0.82%` (`+0.49%` med, `57.7%` WR), `^GSPC -0.04%`. Top: `SLB +14.75%`, `HAL +13.31%`, `MU +12.33%`.
+- **Upcoming 2026–2027 Schedule:**
+  - **Entry:** **Thursday, December 24, 2026 (9:30 AM ET Open)** *(NYSE early close at 1:00 PM ET)*
+  - **Exit:** **Tuesday, January 5, 2027 (4:00 PM ET Close)** *(Jan 1, 2027 New Year's Day closed)*
+- **Portfolio Guidance:** Prioritize value/cyclical DJIA blue chips (`DIS, JPM, V, CVX, VZ, MRK, WMT`) over high-beta growth names (`TSLA -3.41%`, `AVGO -1.66%`, `NFLX -1.59%`, `INTU -1.28%`), which historically lag during the December-to-January transition.
 
----
-
-## Investment Strategies
-
-### Conservative (Highest Confidence)
-**Target:** DIS, JPM only
-- Both statistically significant (p<0.05 after correction)
-- Expected return: ~2.0-2.5% over 7 days
-- Win rate: 72%
-- **Best for:** Risk-averse investors seeking evidence-based positions
-
-### Balanced (Moderate Confidence)
-**Target:** Top 10-15 performers with 65%+ win rates
-- Semiconductors: MU, AMAT
-- Financials: SCHW, COF, AXP
-- Consumer: LULU, ROST
-- Expected return: ~1.5-3.0% over 7 days
-- **Best for:** Active traders with sector diversification
-
-### Aggressive (Pattern-Based)
-**Target:** Sector baskets (Tech, Financials, Energy)
-- Diversified exposure across top performers
-- Expected return: ~1.0-2.5% over 7 days
-- Higher volatility, no statistical guarantee
-- **Best for:** Speculation on seasonal pattern
-
----
-
-## Comparison: Santa Rally vs. Thanksgiving
-
-| Metric | Santa Rally | Thanksgiving |
-|--------|-------------|--------------|
-| Trading Days | 7 | 4-5 |
-| DJIA Significant Stocks | **2** | 0 |
-| DJIA Top Return | +2.55% (DIS) | +2.00% (AAPL) |
-| DJIA Positive % | 86.7% | 83.3% |
-| Effect Strength | **Stronger** | Moderate |
-
-**Verdict:** Santa Claus Rally provides stronger statistical evidence and may be more reliable for systematic trading strategies.
-
----
-
-## Methodology
-
-- **Statistical Test:** Wilcoxon signed-rank test (non-parametric)
-- **Multiple Testing Correction:** Benjamini-Hochberg FDR (α=0.05)
-- **Sample Size:** 25 observations per stock (2000-2024)
-- **Return Calculation:** Simple returns (Close/Open - 1) × 100
-- **Data Source:** Yahoo Finance with auto-adjustment
-- **Holiday Calendar:** NYSE with 10 federal holidays
-
----
-
-## Limitations
-
-1. **Survivorship Bias:** Current index constituents used for historical period
-2. **Sample Size:** 25 years provides limited statistical power
-3. **Multiple Testing:** Severe penalty for broader indices (S&P 500: 229 tests)
-4. **Transaction Costs:** Not modeled; may reduce realized returns
-5. **Market Regime:** 2000-2024 spans multiple cycles (tech bubble, financial crisis, COVID)
-
----
-
-## Key Takeaways
-
-✅ **Santa Claus Rally is statistically validated** in 2 DJIA stocks (vs. 0 for Thanksgiving)  
-✅ **Broad-based positive pattern** (81.7% of S&P 500 stocks have positive median)  
-✅ **Financials and consumer discretionary lead** with statistical significance  
-✅ **Semiconductors show strong patterns** across all indices  
-✅ **7-day window provides clear entry/exit** for tactical positioning  
-⚠️ **Statistical significance is rare** after proper multiple testing correction  
-⚠️ **No guarantee of future performance** despite historical patterns  
-
----
-
-## For More Information
-
-- **Full Analysis:** [ANALYSIS_SANTA_RALLY_COMPARISON.md](_santa/ANALYSIS_SANTA_RALLY_COMPARISON.md)
-- **Repository:** https://github.com/lieblm/thanksgiving-alpha
-- **Methodology:** [README.md](https://github.com/lieblm/thanksgiving-alpha/blob/main/README.md) for technical details
-- **Citation:** [CITATION.cff](https://github.com/lieblm/thanksgiving-alpha/blob/main/CITATION.cff) for academic use
-
----
-
-**Disclaimer:** This analysis is for educational and research purposes only. Past performance does not guarantee future results. No investment advice is provided. Always consult a financial advisor before making investment decisions.
-
----
-
-**Contact:** Martin Liebl (lieblm@gmail.com)  
-**License:** MIT  
-**Version:** 1.0 (December 2025)
+*Detailed cross-index comparison and full 29-stock DJIA tables are available in [`_santa/ANALYSIS_SANTA_RALLY_COMPARISON.md`](_santa/ANALYSIS_SANTA_RALLY_COMPARISON.md) and [`EXECUTIVE_SUMMARY_SANTA_RALLY_CS.md`](EXECUTIVE_SUMMARY_SANTA_RALLY_CS.md).*

@@ -95,3 +95,42 @@ def test_aggregate_empty_input() -> None:
     result = aggregate_per_symbol(rows, min_trades=1)
 
     assert len(result) == 0
+
+
+def test_aggregate_deduplicates_symbol_year() -> None:
+    """Test that duplicate (symbol, year) rows are deduplicated."""
+    rows: List[Tuple[str, int, float]] = [
+        ("MELI", 2022, 0.04),
+        ("MELI", 2022, 0.04),
+        ("MELI", 2023, 0.06),
+        ("MELI", 2023, 0.06),
+    ]
+
+    result = aggregate_per_symbol(rows, min_trades=1)
+    assert result["n"].item() == 2
+
+
+def test_aggregate_custom_sort_by() -> None:
+    """Test sorting by custom configured column."""
+    rows: List[Tuple[str, int, float]] = [
+        ("AAA", 2020, 0.10),
+        ("AAA", 2021, -0.02),
+        ("BBB", 2020, 0.03),
+        ("BBB", 2021, 0.04),
+    ]
+
+    result = aggregate_per_symbol(rows, min_trades=2, sort_by=["win_rate", "median_return"])
+    assert result["symbol"].to_list() == ["BBB", "AAA"]
+
+
+def test_aggregate_effect_size_differs_from_sharpe() -> None:
+    """Test that effect_size (Cohen's d) and Sharpe ratio are distinct."""
+    rows: List[Tuple[str, int, float]] = [
+        ("AAPL", y, 0.02 + 0.002 * (y % 5)) for y in range(2015, 2025)
+    ]
+
+    result = aggregate_per_symbol(rows, min_trades=10, compute_statistics=True)
+    eff = result["effect_size"].item()
+    sharpe = result["sharpe"].item()
+    assert eff != sharpe
+    assert eff > sharpe

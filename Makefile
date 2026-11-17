@@ -8,4 +8,4 @@ fix:
 test:
 	poetry run pytest -q --maxfail=1
 run:
-	poetry run tgalpha run --config configs/example_djia.yaml --top 20
+	poetry run python -m tgalpha.cli configs/example_djia.yaml --top=20

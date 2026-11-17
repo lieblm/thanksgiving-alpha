@@ -109,3 +109,37 @@ def test_compute_return_zero_open() -> None:
 
     ret = compute_return(df, open_day, close_day)
     assert ret is None
+
+
+def test_cyber_monday_window_dates() -> None:
+    """Test Cyber Monday (days_after=2 business days = Monday after Thanksgiving)."""
+    before_2025, after_2025 = holiday_window_dates(2025, 3, 2, "US_THANKSGIVING")
+    assert before_2025.date() == date(2025, 11, 24)
+    assert after_2025.date() == date(2025, 12, 1)
+    assert after_2025.weekday() == 0  # Monday
+
+    before_2026, after_2026 = holiday_window_dates(2026, 3, 2, "US_THANKSGIVING")
+    assert before_2026.date() == date(2026, 11, 23)
+    assert after_2026.date() == date(2026, 11, 30)
+    assert after_2026.weekday() == 0  # Monday
+
+
+def test_santa_rally_2021_dec31_trading_day() -> None:
+    """Test 2021 Santa Claus Rally includes Dec 31 and spans 7 trading days."""
+    before, after = holiday_window_dates(2021, 5, 2, "SANTA_CLAUS_RALLY")
+    assert before.date() == date(2021, 12, 27)
+    assert after.date() == date(2022, 1, 4)
+
+
+def test_santa_rally_2006_special_closure() -> None:
+    """Test 2006 Santa Claus Rally skips Jan 2, 2007 Ford mourning closure."""
+    before, after = holiday_window_dates(2006, 5, 2, "SANTA_CLAUS_RALLY")
+    assert before.date() == date(2006, 12, 22)
+    assert after.date() == date(2007, 1, 4)
+
+
+def test_santa_rally_custom_window_params() -> None:
+    """Test SANTA_CLAUS_RALLY respects custom x_before and y_after counts."""
+    before, after = holiday_window_dates(2025, 1, 1, "SANTA_CLAUS_RALLY")
+    assert before.date() == date(2025, 12, 31)
+    assert after.date() == date(2026, 1, 2)

@@ -81,3 +81,28 @@ def test_shift_business_days_out_of_range() -> None:
     # Shifting too far back should raise ValueError
     with pytest.raises(ValueError):
         shift_business_days(cal, anchor, -10)
+
+
+def test_calendar_includes_dec31_when_new_year_on_saturday() -> None:
+    """Test NYSE Rule 7.2: Dec 31 is a trading day when Jan 1 falls on Saturday."""
+    # Jan 1, 2022 was a Saturday -> Friday Dec 31, 2021 was open
+    cal = us_trading_calendar(date(2021, 12, 27), date(2022, 1, 5))
+    dates = [d.date() for d in cal]
+    assert date(2021, 12, 31) in dates
+
+
+def test_calendar_excludes_special_closures() -> None:
+    """Test that unscheduled NYSE closures (e.g., Ford mourning Jan 2, 2007) are excluded."""
+    cal = us_trading_calendar(date(2007, 1, 1), date(2007, 1, 5))
+    dates = [d.date() for d in cal]
+    assert date(2007, 1, 2) not in dates
+    assert date(2007, 1, 3) in dates
+
+
+def test_calendar_juneteenth_starts_2022() -> None:
+    """Test that Juneteenth is a holiday starting in 2022, not earlier."""
+    cal_2021 = us_trading_calendar(date(2021, 6, 17), date(2021, 6, 22))
+    assert date(2021, 6, 18) in [d.date() for d in cal_2021]
+
+    cal_2022 = us_trading_calendar(date(2022, 6, 17), date(2022, 6, 22))
+    assert date(2022, 6, 20) not in [d.date() for d in cal_2022]

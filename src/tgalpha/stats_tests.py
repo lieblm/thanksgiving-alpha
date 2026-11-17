@@ -171,15 +171,17 @@ def compute_effect_size(returns: NDArray[Any]) -> float:
     return float(mean_return / std_return)
 
 
-def sharpe_ratio(returns: NDArray[Any], risk_free_rate: float = 0.0) -> float:
+def sharpe_ratio(returns: NDArray[Any], risk_free_rate: float = 0.0004) -> float:
     """
-    Compute annualized Sharpe ratio for strategy.
+    Compute per-window Sharpe ratio for strategy.
 
-    Measures risk-adjusted return. Assumes ~1 trade per year.
+    Measures risk-adjusted excess return over the window risk-free rate
+    (default 0.0004, roughly ~2.5% annualized over a ~4-trading-day window).
+    Pass risk_free_rate=0.0 explicitly for unadjusted mean/std.
 
     Args:
         returns: Array of returns
-        risk_free_rate: Annualized risk-free rate (default 0.0)
+        risk_free_rate: Per-window risk-free rate (default 0.0004)
 
     Returns:
         Sharpe ratio
@@ -193,5 +195,5 @@ def sharpe_ratio(returns: NDArray[Any], risk_free_rate: float = 0.0) -> float:
     if std_return == 0:
         return np.nan
 
-    # For annual strategy: Sharpe = (mean - rf) / std
+    # Per-window Sharpe = (mean - rf) / std
     return float((mean_return - risk_free_rate) / std_return)

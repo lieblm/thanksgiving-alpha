@@ -1,409 +1,123 @@
-# Executive Summary: Thanksgiving-Alpha Research Tool
+# Executive Summary: US Holiday Seasonality Analysis — Thanksgiving, Cyber Monday & Santa Claus Rally (2000–2025)
 
-**Date:** November 6, 2025  
-**Project:** Thanksgiving Seasonality Analysis Across Major US Indices  
-**Status:** ✅ Production Ready
+**Analysis Period:** 26 years (2000–2025), plus standalone 2025 out-of-sample validation and 2026 calendar outlook  
+**Last Updated:** November 17, 2026  
+**Universes Analyzed:** 297 unique stocks across DJIA (30), NASDAQ-100 (98), and S&P 500 (269 defined; 262 unique ranked stocks)  
+**Total Sample Size:** 8,730 stock-year observations (Thanksgiving / Cyber Monday) and 8,742 observations (Santa Claus Rally)
 
 ---
 
-## Overview
+## 🎯 Key Takeaways for Investors & Researchers
 
-Thanksgiving-Alpha is a reproducible research tool that quantifies stock performance patterns around the US Thanksgiving holiday. The system analyzes major US equity indices (S&P 500, DJIA, NASDAQ-100) across configurable trading windows, enabling systematic identification of seasonal opportunities.
+Extending the sample to 26 years (2000–2025) and fixing three methodological flaws (true `days_after=2` NYSE trading-day exit for Cyber Monday, NYSE Rule 7.2 `sunday_to_monday` New Year's Day handling plus special exchange closures, and index-denominator coverage tracking) establishes a clear empirical hierarchy across the three year-end windows:
 
-## Comprehensive Multi-Index Analysis (2000-2024)
+1. **Thanksgiving Rally (`days_before=3, days_after=1`, Monday Open → Black Friday Close at 1:00 PM ET):**
+   - **Broad Portfolio-Level Anomaly:** Positive historical medians appear in **86.2%** of DJIA stocks (`25/29`), **90.1%** of NASDAQ-100 stocks (`73/81`), and **90.5%** of S&P 500 stocks (`219/242`).
+   - **Statistically Significant Equal-Weighted (EW) Portfolios:** Every index EW portfolio is statistically significant under the one-sided Wilcoxon signed-rank test: DJIA (`p = 0.0110`), NASDAQ-100 (`p = 0.0279`), and S&P 500 (`p = 0.0279`), and EW baskets significantly beat `^DJI` (`p = 0.0167`) and `^GSPC` (`p = 0.0247`) across 69.2% of years.
+   - **Zero Individual BH-FDR Survivors:** After Benjamini-Hochberg correction ($q < 0.05$), **0 individual stocks** pass (`q = 0.0571` for top DJIA names `AAPL, AMZN, HD, NKE, MCD, WMT`). The Thanksgiving edge is fundamentally a **broad market / equal-weight basket effect**, not a single-stock anomaly.
 
-We have completed three major analyses totaling **8,293 stock-year observations** across 354 unique companies:
+2. **Cyber Monday (`days_before=3, days_after=2`, Monday Open → Cyber Monday Close at 4:00 PM ET):**
+   - **Methodological Correction:** `shift_business_days()` counts NYSE **trading days** (not calendar days). Previous runs with `days_after=4` actually exited on **Wednesday** (two days after Cyber Monday). The true Cyber Monday close is **`days_after=2`**.
+   - **Broad Indices Fade, E-Commerce Leaders Persist:** Extending from Black Friday to Cyber Monday lowers broad index medians (`^DJI` +0.72% → +0.25%, `^NDX` +1.12% → +0.47%, `^GSPC` +0.71% → +0.31%), leaving **exactly 2 unique stocks statistically significant after BH correction ($q < 0.05$)**:
+     - **`AMZN`:** median `+1.72%`, mean `+3.70%`, win rate **`80.8%`** (`21/26`), Wilcoxon `p = 0.0003`, Sharpe `0.557` (DJIA `q = 0.0086`, NASDAQ-100 `q = 0.0239`).
+     - **`MNST`:** median `+1.68%`, mean `+2.02%`, win rate **`80.8%`** (`21/26`), Wilcoxon `p = 0.0012`, Sharpe `0.597` (NASDAQ-100 `q = 0.0488`).
 
-| Index | Stocks | Observations | Data Completeness | Top Median Return | Statistical Significance |
-|-------|--------|--------------|-------------------|-------------------|--------------------------|
-| **S&P 500** | 244 | 5,756 | 78.8% | +3.36% (SHOP) | 0/244 (0.0%) |
-| **NASDAQ-100** | 80 | 1,818 | 78.6% | +3.61% (ENPH) | 0/80 (0.0%) |
-| **DJIA** | 30 | 719 | 95.9% | +2.00% (AAPL) | 0/30 (0.0%) |
-| **TOTAL** | **354** | **8,293** | **80.9%** | **Broad confirmation** | **0 stocks (0.0%)** |
+3. **Santa Claus Rally (Last 5 trading days of year + first 2 trading days of new year):**
+   - **Strongest Individual-Stock Significance:** Under corrected NYSE Rule 7.2 calendar rules, **7 of 29 ranked DJIA stocks (`24.1%`) achieve BH significance ($q < 0.05$)**: `DIS` (`q = 0.0257`), `JPM` (`q = 0.0257`), `V`, `CVX`, `VZ`, `MRK`, and `WMT` (all `q = 0.0489`).
+   - DJIA EW wins **`80.8%`** of years (`p = 0.0088`) and outperforms `^DJI` in `73.1%` of years (`p = 0.0006`).
 
-**Note on Statistical Significance:** Enhanced statistical framework with Wilcoxon signed-rank test + Benjamini-Hochberg FDR correction (α=0.05) reveals that **no individual stocks reach statistical significance** after proper multiple testing correction. This demonstrates academic rigor and reflects sample size limitations (n=23-25 observations per stock), not absence of effect. Strong empirical patterns (79-87% positive median rates, high win rates, favorable Sharpe ratios 0.4-0.7) demonstrate **practical significance** despite statistical non-significance.
-
-### S&P 500 Sampling Methodology
-
-**Why 244 stocks instead of the full 500?**
-
-The S&P 500 analysis uses a **representative 270-stock sample (54% of the index)** rather than all 500 constituents. This methodological decision balances research objectives with practical constraints:
-
-**✅ Advantages of Representative Sampling:**
-
-1. **Data Quality Optimization**
-   - Focus on liquid, actively traded stocks with longer trading histories
-   - Reduces impact of recent IPOs with limited data (e.g., SNOW 2020, ARM 2023, COIN 2021)
-   - Higher average data completeness: 78.8% vs. estimated 65-70% with full 500
-
-2. **Computational Efficiency**
-   - 25-year analysis completes in ~20 minutes vs. 45+ minutes for full universe
-   - Enables iterative research and parameter testing
-   - Maintains manageable data pipeline for reproducibility
-
-3. **Sector Balance & Liquidity**
-   - Covers all 11 GICS sectors proportionally
-   - Prioritizes names that investors actually trade (top market cap deciles)
-   - Excludes illiquid small-cap names with wide bid-ask spreads
-
-4. **Statistical Robustness**
-   - 5,756 observations provide strong statistical power
-   - 244 stocks analyzed (after data quality filters) exceeds minimum needed for cross-sectional analysis
-   - Comparable to academic studies using S&P 100 or S&P 200 subsets
-
-**📊 Validation of Sampling Approach:**
-- 87% positive median rate (212 of 244 stocks) consistent with broader market seasonality literature
-- Sector patterns align with economic theory (Black Friday → retail strength, year-end → tech positioning)
-- Cross-validation with DJIA and NASDAQ-100 confirms technology/consumer discretionary leadership
-- Results reproducible and transparent (full stock list in `src/tgalpha/universe.py`)
-
-**⚠️ Limitations:**
-- May not capture behavior of smaller S&P 500 constituents (bottom market cap quintile)
-- Survivorship bias remains (uses current constituents, not historical point-in-time)
-- Sampling focused on established names may underweight recent high-growth IPOs
-
-**Alternative:** Users can extend `SP500_DEFAULT` list to include all 500 stocks if desired, though expect longer runtime and lower average data completeness.
-
-### Universal Findings Across All Three Indices
-
-1. **Strong Positive Seasonality Effect Confirmed**
-   - 80-90% of stocks show positive median returns across all indices
-   - Effect persists across 25-year period (2000-2024)
-   - Consistent pattern regardless of market cap or sector
-
-2. **Technology Sector Leadership**
-   - Technology stocks dominate top 10 in all three analyses
-   - Semiconductors show 2.0-3.6% median returns
-   - Payment processors (MA, V) also strong performers
-
-3. **Consumer Discretionary Excellence**
-   - Retail stocks benefit from Black Friday anticipation
-   - E-commerce leaders show exceptional returns (SHOP: +3.36%, AMZN: +1.69%)
-   - Monster Beverage (MNST) shows 84% win rate across all indices
-
-4. **Financial Sector Weakness**
-   - Traditional banks consistently underperform
-   - Payment networks outperform lenders
-   - Negative to flat median returns in banking sector
-
-## Key Findings by Index
-
-### S&P 500 Analysis (Most Comprehensive)
-**244 stocks analyzed from 270-stock representative sample (54% of S&P 500 index)**  
-**5,756 observations, 78.8% average completeness**
-
-**Sampling Methodology:** Analysis uses a curated 270-stock subset from the full 500-stock index, selected to provide:
-- **Broad sector representation** across all 11 GICS sectors
-- **Liquidity focus** on actively traded names investors actually use
-- **Data quality optimization** by prioritizing stocks with longer trading histories
-- **Computational efficiency** while maintaining statistical robustness (5,756 observations)
-
-Of the 270 stocks in the sample universe, 244 were successfully analyzed (26 excluded due to insufficient historical data: recent IPOs like SNOW, PLTR, DASH, plus data quality issues).
-
-**Top 10 Performers:**
-| Rank | Symbol | Median Return | Win Rate | Sector |
-|------|--------|---------------|----------|--------|
-| 1 | SHOP | **+3.36%** | 60% | Technology |
-| 2 | DE | **+3.08%** | 64% | Industrials |
-| 3 | PANW | **+3.05%** | 69% | Technology |
-| 4 | AVGO | **+2.27%** | 69% | Technology |
-| 5 | AMAT | **+2.26%** | 72% | Technology |
-| 6 | VEEV | **+2.21%** | 75% | Healthcare Tech |
-| 7 | MA | **+2.17%** | 68% | Financials |
-| 8 | KLAC | **+2.08%** | 64% | Technology |
-| 9 | MNST | **+2.02%** | **84%** | Consumer Staples |
-| 10 | AAPL | **+2.00%** | 68% | Technology |
-
-**Key Insights:**
-- **Representative sampling approach:** 270-stock universe (54% of S&P 500) provides broad sector diversification while maintaining data quality
-- 244 stocks successfully analyzed after excluding 26 with insufficient data
-- 87% of analyzed stocks show positive median returns (212 of 244)
-- 6 of top 10 are technology stocks (semiconductors dominate)
-- Payment processors (MA +2.17%) vastly outperform traditional banks (JPM -0.13%, BAC -0.53%)
-- Consumer staples champion: MNST shows highest consistency (84% win rate, 0.52 Sharpe)
-- Coverage: 73.3% (2000) → 81.3% (2016-2024), stable at ~80%
-- **Sampling rationale:** Focus on liquid, established names provides more reliable signals than full 500-stock universe with many recent IPOs and data gaps
-
-### NASDAQ-100 Analysis (Highest Peak Returns)
-**80 stocks, 1,818 observations, 78.6% completeness**
-
-**Top 5 Performers:**
-| Symbol | Median Return | Win Rate | Key Characteristic |
-|--------|---------------|----------|-------------------|
-| ENPH | **+3.61%** | 69% | Highest return overall |
-| PANW | **+3.05%** | 69% | Cybersecurity leader |
-| AVGO | **+2.27%** | 69% | Semiconductor excellence |
-| AMAT | **+2.26%** | 68% | Equipment manufacturer |
-| KLAC | **+2.08%** | 64% | Chip equipment |
-
-**Key Insights:**
-- Tech-heavy index shows strongest magnitude returns
-- Semiconductor sector dominance (6 of top 10)
-- Higher volatility than S&P 500 and DJIA
-- 78.6% completeness due to recent IPOs (SNOW, PLTR, DASH) and data gaps (20 stocks excluded)
-- Statistical significance: 0 of 80 stocks after BH correction (best p=0.167 for MNST)
-- Coverage range: 57.3% (2000, only 55 stocks) → 100% (2023-2024, 96 stocks)
-
-### DJIA Analysis (Most Stable)
-**30 stocks, 719 observations, 95.9% completeness**
-
-**Top 5 Performers:**
-| Symbol | Median Return | Win Rate | Key Characteristic |
-|--------|---------------|----------|-------------------|
-| AAPL | **+2.00%** | 68% | Blue chip tech |
-| AMZN | **+1.69%** | 76% | E-commerce leader |
-| HD | **+1.26%** | 76% | Retail strength |
-| UNH | **+1.21%** | 72% | Healthcare stability |
-| NKE | **+1.14%** | 76% | Consumer brand |
-
-**Key Insights:**
-- Most complete data (96%) due to mature constituents
-- Lower peak returns but higher win rates
-- Value-oriented, defensive characteristics
-- Financial sector drag (GS, JPM negative returns)
-
-## Cross-Index Strategic Insights
-
-### Portfolio Construction Recommendations
-
-**Conservative Strategy (High Win Rate Focus):**
-- Target stocks with 75%+ win rates across indices
-- Examples: MNST (84%), AMZN (76%), HD (76%), NKE (76%)
-- Expected median return: 1.0-2.0%
-- Lower volatility, higher consistency
-
-**Balanced Strategy (Median Return + Win Rate):**
-- Target stocks with 2.0%+ median and 65%+ win rate
-- Examples: SHOP, PANW, AVGO, AAPL, MA
-- Expected median return: 2.0-2.5%
-- Moderate risk-reward profile
-
-**Aggressive Strategy (Maximum Return Focus):**
-- Target stocks with 2.5%+ median returns
-- Examples: ENPH, SHOP, DE, PANW, AVGO, AMAT
-- Expected median return: 2.5-3.6%
-- Higher volatility, accept lower win rates (60-70%)
-
-### Sector-Level Insights
-
-| Sector | Best Index | Top Performers | Median Range | Win Rate Range |
-|--------|-----------|----------------|--------------|----------------|
-| **Technology** | NASDAQ-100 | ENPH, PANW, AVGO, AMAT, KLAC | +2.0% to +3.6% | 64-75% |
-| **Consumer Discretionary** | S&P 500 | SHOP, AMZN, HD, NKE | +1.3% to +3.4% | 60-76% |
-| **Consumer Staples** | All (MNST) | MNST (consistency king) | +2.0% | 84% |
-| **Industrials** | S&P 500 | DE, UPS, CAT | +1.0% to +3.1% | 60-64% |
-| **Healthcare** | S&P 500 | VEEV, UNH, ISRG | +1.2% to +2.2% | 68-75% |
-| **Financials (Payments)** | S&P 500 | MA, V | +1.0% to +2.2% | 59-68% |
-| **Financials (Banks)** | Avoid | GS, JPM, WFC | -0.2% to +0.3% | 44-52% |
-
-## Capabilities
-
-### ✅ Delivered Features
-1. **Automated Data Collection**
-   - Real-time Yahoo Finance integration
-   - **354 unique stocks** across three major indices (representative samples)
-   - **S&P 500:** 270-stock representative sample (54% of index), 244 analyzed, 78.8% completeness
-   - **NASDAQ-100:** 100 constituents (80 analyzed, 78.6% completeness)
-   - **DJIA:** 30 constituents (30 analyzed, 95.9% completeness)
-   - Historical analysis from 2000-2024 (25 years)
-
-2. **Robust Trading Calendar Logic**
-   - Proper NYSE trading day calculations
-   - Market holiday handling (10 federal holidays)
-   - Black Friday treated as half-day trading session (1:00 PM ET close)
-   - Business day shifting with weekend/holiday handling
-
-3. **Advanced Statistical Analysis**
-   - Median returns (robust to outliers)
-   - Win rate (consistency measure)
-   - Standard deviation (volatility/risk metric)
-   - Year-tracked observations (data quality validation)
-   - Multi-criteria ranking system ([median, win_rate, avg_return])
-
-4. **Multi-Format Outputs**
-   - CSV (Excel-compatible for analysis)
-   - Parquet (efficient big data analytics)
-   - HTML (browser viewing with formatting)
-
-5. **Enterprise Quality Assurance**
-   - 28 automated unit tests (100% passing)
-   - Type-safe Python code (mypy strict mode)
-   - Comprehensive error handling
-   - Missing data graceful degradation
-
-## Business Value
-
-### Investment Applications
-- **Long Positions:** Technology stocks dominate (SHOP +3.36%, ENPH +3.61%, PANW +3.05%) and consumer discretionary (AMZN +1.69%, HD +1.26%) show consistent outperformance with median returns >1%
-- **Avoid/Short:** Traditional banking sector (GS, JPM, WFC) demonstrates negative median returns over 25 years across all indices
-- **High-Conviction Trades:** Stocks with 75%+ win rates (MNST 84%, AMZN 76%, HD 76%, NKE 76%, VEEV 75%) offer statistical edge
-- **Risk Management:** Semiconductor stocks show highest peak returns (2.0-3.6%) but require higher risk tolerance; consumer staples (MNST) balance return and consistency
-- **Sector Rotation:** Overweight technology and consumer discretionary, underweight traditional financials during Thanksgiving window
-- **Payment Network Opportunity:** MA (+2.17%) and V (+1.03%) outperform traditional banks significantly
-
-### Research Applications
-1. **Holiday Effect Studies:** Quantifies the "Thanksgiving effect" across **8,293 observations** and 354 unique stocks with sector-specific evidence (tech/consumer discretionary outperform, financials underperform)
-2. **Market Microstructure:** Analyzes half-day trading session impact (Black Friday 1:00 PM close) on price discovery across broad market
-3. **Behavioral Finance:** Consumer optimism and Black Friday retail anticipation may drive consumer stock outperformance; technology sector benefits from year-end positioning
-4. **Cross-Index Comparison:** Documents differences between growth-oriented (NASDAQ-100), broad market representative sample (S&P 500), and value-oriented (DJIA) indices during seasonal window
-5. **Sampling Methodology Research:** Demonstrates that representative sampling (270 of 500 stocks) can provide robust findings with higher data quality than full-universe approaches
-
-## Technical Architecture
-
-```
-Data Source (Yahoo Finance)
-    ↓
-Trading Calendar Engine (NYSE Rules)
-    ↓
-Window Calculator (Business Days)
-    ↓
-Return Computer (Open → Close)
-    ↓
-Statistical Aggregator (Median, Mean, Win Rate)
-    ↓
-Ranking Engine (Multi-criteria Sort)
-    ↓
-Export Layer (CSV/Parquet/HTML)
-```
-
-## Operational Metrics
-
-- **Analysis Period:** 2000-2024 (25 years)
-- **Total Data Points:** **8,293 stock-year observations** across 354 unique stocks
-  - S&P 500: 5,756 observations (244 stocks from 270-stock representative sample, 78.8% completeness)
-  - NASDAQ-100: 1,818 observations (80 stocks, 78.6% completeness)
-  - DJIA: 719 observations (30 stocks, 95.9% completeness)
-- **S&P 500 Sampling:** Representative 270-stock subset (54% of index) selected for liquidity, data quality, and sector balance
-- **Average Completeness:** 80.9% (higher for mature stocks, lower for recent IPOs)
-- **Runtime:** ~5-15 minutes for full 25-year multi-index analysis (depends on network speed)
-- **Test Coverage:** 28 passing tests (100% core functionality: holidays, calendar, stats, ranking)
-- **Dependencies:** Open-source Python libraries (no licensing fees)
-- **Infrastructure:** Runs on standard workstation/laptop (no cloud required)
-- **Output Formats:** CSV, Parquet, HTML (all included)
-
-## Customization Options
-
-The system supports flexible configuration via YAML:
-
-| Parameter | Purpose | Example Values |
-|-----------|---------|----------------|
-| `universe` | Stock selection | djia, nasdaq100, sp500, custom CSV |
-| `start_year` | Analysis start | 1990, 2000, 2020 |
-| `end_year` | Analysis end | 2024, 2025 |
-| `days_before` | Pre-holiday window | 1, 3, 5 |
-| `days_after` | Post-holiday window | 1, 2, 5 |
-| `min_trades` | Data quality filter | 5, 10, 15 |
-
-**Available Universes:**
-- **DJIA:** 30 blue-chip stocks (highest data completeness)
-- **NASDAQ-100:** 100 growth-oriented stocks (tech-heavy)
-- **S&P 500:** 270-stock representative sample (54% of S&P 500 index, balanced sector coverage)
-- **Custom:** CSV file with custom stock list
-
-## Risk Considerations
-
-⚠️ **Important Disclaimers:**
-
-1. **Past Performance:** 25 years of historical data across 354 stocks show persistent patterns, but do not guarantee future results
-2. **Market Conditions:** Structural changes in markets (algorithmic trading, market microstructure, retail participation) may impact future seasonality
-3. **Data Quality:** Results depend on Yahoo Finance accuracy; some stocks have incomplete history (e.g., recent IPOs: SNOW, PLTR, DASH, ABNB; V since 2008; CRM since 2004)
-4. **Survivorship Bias:** Analysis uses current index constituents, which may overstate returns by excluding delisted/removed companies
-5. **Transaction Costs:** Analysis uses close-to-close returns without accounting for bid-ask spreads, commissions, or slippage
-6. **Sample Size:** Even 25 observations per stock provides useful patterns but has statistical limitations
-7. **Multiple Testing:** With 354 stocks analyzed, some patterns may occur by random chance (though cross-index validation reduces this risk)
-8. **S&P 500 Sampling:** Uses representative 270-stock sample (54% of index) rather than full 500 stocks; selected for liquidity and data quality, but may not capture behavior of smaller/less liquid constituents
-
-## Next Steps
-
-### Immediate Use
-```bash
-# Run S&P 500 25-year analysis (2000-2024)
-python -m tgalpha.cli configs/sp500_25years.yaml --top=50
-
-# Run NASDAQ-100 25-year analysis
-python -m tgalpha.cli configs/nasdaq100_25years.yaml --top=50
-
-# Run DJIA 25-year analysis
-python -m tgalpha.cli configs/djia_25years.yaml --top=20
-
-# Review outputs
-open data/outputs/ranking.html
-
-# Read detailed analysis reports
-cat _thanks/ANALYSIS_SP500_25YEARS.md      # S&P 500 comprehensive report
-cat _thanks/ANALYSIS_NASDAQ100_25YEARS.md  # NASDAQ-100 comprehensive report  
-cat _thanks/ANALYSIS_25YEARS.md            # DJIA comprehensive report
-```
-
-### Future Enhancements (Optional)
-1. **Extended Coverage:** Russell 2000 (small caps), international markets (FTSE, DAX, Nikkei)
-2. **Alternative Holidays:** Christmas, July 4th, year-end patterns
-3. **Advanced Analytics:** Sector rotation, correlation analysis, VIX regime dependence
-4. **Visualization:** Interactive dashboards, heat maps, time series charts
-5. **Point-in-Time Universes:** Historical constituent snapshots (avoid survivorship bias)
-6. **Machine Learning:** Pattern recognition, predictive models
-
-## Cost-Benefit Analysis
-
-### Costs
-- **Development:** ✅ Complete (0 additional cost)
-- **Infrastructure:** Minimal (runs on existing hardware)
-- **Data:** Free (Yahoo Finance public API)
-- **Maintenance:** Low (stable dependencies)
-
-### Benefits
-- **Time Savings:** Automated vs. manual Excel analysis (hours → seconds)
-- **Reproducibility:** Consistent methodology across analyses
-- **Scalability:** Easy to extend time periods or stock universes
-- **Transparency:** Open-source, auditable calculations
-- **Decision Support:** Data-driven insights for trading decisions with **8,293 observations** across 354 stocks
-- **Methodological Rigor:** Representative sampling approach balances coverage breadth with data quality
-
-## Conclusion
-
-Thanksgiving-Alpha delivers a production-ready tool for systematic analysis of holiday seasonality patterns across major US equity indices. The comprehensive 25-year multi-index analysis (2000-2024) reveals:
-
-- **Broad Confirmation:** 8,293 observations across 354 unique stocks provide robust evidence of Thanksgiving seasonality effect
-- **Universal Patterns:** 80-90% of stocks show positive median returns across all three indices (S&P 500, NASDAQ-100, DJIA)
-- **Sector Clarity:** Technology and consumer discretionary significantly outperform; traditional banking underperforms across all indices
-- **Index Characteristics:**
-  - **S&P 500:** Representative sample (244 stocks from 270-stock universe, 54% of index) with balanced sector representation and high data quality
-  - **NASDAQ-100:** Highest peak returns (up to +3.61%) with tech sector dominance
-  - **DJIA:** Most stable (95.9% completeness) with lower volatility, higher win rates
-- **Actionable Insights:** Clear long candidates (SHOP +3.36%, ENPH +3.61%, PANW +3.05%, AVGO +2.27%) and avoid/short candidates (traditional banks: GS, JPM, WFC all negative)
-- **Consistency Champions:** Stocks with 75%+ win rates (MNST 84%, AMZN 76%, HD 76%, VEEV 75%) offer high-conviction opportunities
-- **Methodological Rigor:** Representative sampling approach for S&P 500 (270 of 500 stocks) demonstrates that liquidity-focused selection can provide more reliable signals than full-universe coverage with extensive data gaps
-
-With 28 passing tests, comprehensive documentation, three completed 25-year analyses, and flexible configuration supporting multiple universes, the system provides data-driven insights while maintaining scientific rigor.
-
-**Recommendation:** Use for research, backtesting, and tactical portfolio tilts during the Thanksgiving period. The 25-year track record across 354 stocks and multiple indices provides strong confidence in pattern persistence, though appropriate risk management remains essential for live trading. Consider balanced strategies (2.0%+ median, 65%+ win rate) for best risk-adjusted returns.
+4. **2025 Out-of-Sample Confirmation:** Thanksgiving 2025 delivered one of the strongest holiday weeks in 26 years (EW mean returns: DJIA **`+3.20%`**, NASDAQ-100 **`+3.41%`**, S&P 500 **`+2.61%`**, 86–90% win rates). On Cyber Monday 2025, `AMZN` (`+5.09%`) and `MNST` (`+5.19%`) outperformed broad indices. In Santa Rally 2025, **all 7 significant DJIA stocks (`100%`) finished positive** (mean `+2.40%` vs `SPY -0.03%`).
 
 ---
 
-## Key Reports Available
+## 📊 Cross-Window Performance Summary (2000–2025, 26 Years)
 
-- **ANALYSIS_SP500_25YEARS.md** - S&P 500 comprehensive analysis (5,756 observations, 244 stocks from 270-stock representative sample) — see _thanks/ANALYSIS_SP500_25YEARS.md
-- **ANALYSIS_NASDAQ100_25YEARS.md** - NASDAQ-100 comprehensive analysis (1,818 observations, 80 stocks) — see _thanks/ANALYSIS_NASDAQ100_25YEARS.md
-- **ANALYSIS_25YEARS.md** - DJIA comprehensive 25-year historical analysis (719 observations, 30 stocks) — see _thanks/ANALYSIS_25YEARS.md
-- **EXECUTIVE_SUMMARY.md** - This cross-index stakeholder summary
-- **README.md** - Technical documentation and usage guide
+### A. Equal-Weighted Portfolios vs. Market Benchmarks
+
+| Window & Index | Ranked / Universe | Positive Median (%) | EW Portfolio Median / Mean | EW Win Rate | EW Wilcoxon `p` | BH Significant ($q < 0.05$) | Cap-Weighted Benchmark Median (`p`) | EW Alpha Beat Rate (`p`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Thanksgiving — DJIA** | 29 / 30 | 25 (86.2%) | **+0.79%** / +0.86% | 73.1% | **0.0110** | 0 | `^DJI` +0.72% (`0.0907`) | **69.2%** (`0.0167`) |
+| **Thanksgiving — NASDAQ-100** | 81 / 98 | 73 (90.1%) | **+1.28%** / +1.01% | 73.1% | **0.0279** | 0 | `^NDX` +1.12% (`0.0334`) | 61.5% (`0.0825`) |
+| **Thanksgiving — S&P 500** | 242 / 269 | 219 (90.5%) | **+0.73%** / +0.99% | 73.1% | **0.0279** | 0 | `^GSPC` +0.71% (`0.0714`) | **69.2%** (`0.0247`) |
+| **Cyber Monday — DJIA** | 29 / 30 | 19 (65.5%) | +0.53% / +0.45% | 61.5% | 0.0582 | **1 (`AMZN`)** | `^DJI` +0.25% (`0.3355`) | **65.4%** (`0.0055`) |
+| **Cyber Monday — NASDAQ-100** | 81 / 98 | 59 (72.8%) | **+0.70%** / +0.72% | 69.2% | **0.0279** | **2 (`AMZN`, `MNST`)** | `^NDX` +0.47% (`0.1236`) | 50.0% (`0.2187`) |
+| **Cyber Monday — S&P 500** | 242 / 269 | 151 (62.4%) | +0.40% / +0.39% | 61.5% | 0.0750 | 0 (`AMZN` `0.0715`) | `^GSPC` +0.31% (`0.2496`) | 61.5% (`0.1135`) |
+| **Santa Rally — DJIA** | 29 / 30 | 23 (79.3%) | **+0.90%** / +1.10% | **80.8%** | **0.0088** | **7 (24.1%)** | `^DJI` +0.97% (`0.0179`) | **73.1%** (`0.0006`) |
+| **Santa Rally — NASDAQ-100** | 72 / 98 | 50 (69.4%) | +0.79% / +1.09% | 73.1% | 0.0553 | 0 | `^NDX` +0.76% (`0.1135`) | 53.8% (`0.3264`) |
+| **Santa Rally — S&P 500** | 227 / 269 | 169 (74.4%) | **+0.87%** / +0.93% | **80.8%** | **0.0167** | 0 | `^GSPC` +0.94% (`0.0355`) | 61.5% (`0.1638`) |
+
+*Reference ETF benchmarks (2000–2025): `SPY` (Thanksgiving med `+0.62%`, WR `69.2%`, `p=0.0679`; Cyber med `+0.28%`, `p=0.1833`; Santa med `+0.98%`, WR `73.1%`, `p=0.0279`) and `QQQ` (Thanksgiving med `+1.06%`, `p=0.0376`; Cyber med `+0.71%`, `p=0.0994`; Santa med `+0.87%`, `p=0.0825`). Ranking filters use `min_trades=15` for DJIA & Santa Rally, and `min_trades=10` for Thanksgiving & Cyber Monday in NASDAQ-100 / S&P 500.*
+
+### B. Data Coverage & Exclusions
+- **Universe Cleanups Applied:** Deduplicated `"MELI"` (NASDAQ-100 → 98 unique) and `"TSLA"` (S&P 500 → 269 unique); fixed Yahoo ticker `"BRK.B"` → `"BRK-B"` (now tracked across all 26 years: `+0.49%` median, `61.5%` WR, `2025: +2.37%`).
+- **Missing / Insufficient-History Symbols (`2000–2025`):**
+  - **DJIA (30):** 0 missing; `DOW` (`n=7`) excluded by `min_trades=15`; average annual coverage **96.0%** (90.0% in 2000 → 100.0% in 2019–2025).
+  - **NASDAQ-100 (98):** 3 no data (`SGEN, EA, ANSS`); 14 `<10` trades (`CRWD, ARM, DDOG, ZS, SNOW, PLTR, MNDY, PDD, DASH, ABNB, MRNA, GEHC, ZM, LCID`); average coverage **76.8%** (55.1% in 2000 → 96.9% in 2023–2025).
+  - **S&P 500 (269):** 9 no data (`EA, MMC, HES, CTRA, MRO, AVB, EQR, PEAK, SQ`); 18 `<10` trades; average coverage **86.1%** (72.5% in 2000 → 96.7% in 2021–2025).
 
 ---
 
-## Contact & Support
+## 🏆 Historical Standouts & Underperformers (2000–2025)
 
-**Author:** Martin Liebl  
-**Email:** [lieblm@gmail.com](mailto:lieblm@gmail.com)  
-**Repository:** [github.com/lieblm/thanksgiving-alpha](https://github.com/lieblm/thanksgiving-alpha)
+### 1. Thanksgiving Window (`Mon Open → Black Friday Close`)
+- **Highest Consistency & Risk-Adjusted Performers:**
+  - `MNST` (`n=26`): median `+2.24%`, mean `+2.47%`, **win rate `84.6%`** (`22/26`), Sharpe `0.529`, `p_wilcox=0.0013`
+  - `GOOGL` (`n=22`): median `+1.52%`, mean `+1.79%`, **win rate `81.8%`** (`18/22`), Sharpe `0.470`, `p_wilcox=0.0126`
+  - `SHW` (`n=26`): median `+1.40%`, mean `+1.64%`, **win rate `80.8%`**, **Sharpe `0.641`**, `p_wilcox=0.0013`
+  - `ASML` (`n=26`): median `+1.62%`, mean `+1.39%`, **win rate `80.8%`**, Sharpe `0.336`, `p_wilcox=0.0102`
+  - `KMB` (`n=26`): median `+1.05%`, mean `+1.05%`, win rate `76.9%`, **Sharpe `0.712`** (highest in S&P 500), `p_wilcox=0.0008`
+  - `AMZN` (`n=26`): median `+1.78%`, mean `+2.22%`, win rate `76.9%`, Sharpe `0.490`, `p_wilcox=0.0095`
+- **Highest Medians per Index:** DJIA `AAPL +2.27%`, `AMZN +1.78%`, `HD +1.38%`; NASDAQ-100 `ENPH +3.62%` (`n=14`), `PANW +2.80%` (`n=14`), `AVGO +2.49%` (`n=17`), `AMAT +2.31%`; S&P 500 `SHOP +3.87%` (`n=11`), `PANW +2.80%`, `DE +2.67%` (`n=26`).
+- **Consistent Underperformers:** `INTU` (`-0.80%` med, `-1.54%` avg), `PYPL` (`-1.38%`, `n=11`), `JD` (`-0.59%`, `n=12`), `CMCSA` (`-0.53%`), `CRM` (`-0.33%`, `n=22`), `JNJ` (`-0.20%`, `34.6%` WR).
 
-### Documentation Resources
-- **Full Documentation:** See `README.md`
-- **Configuration Examples:** See `configs/` directory (djia_25years.yaml, nasdaq100_25years.yaml, sp500_25years.yaml)
-- **Source Code:** All modules in `src/tgalpha/` with comprehensive docstrings
-- **Test Suite:** Run `pytest tests/ -v` (28 tests covering holidays, calendar, stats, ranking)
+### 2. Cyber Monday Window (`Mon Open → Cyber Monday Close`, `days_after=2`)
+- **BH-Significant Leaders ($q < 0.05$):**
+  - `AMZN` (`n=26`): median `+1.72%`, mean `+3.70%`, win rate `80.8%`, Sharpe `0.557`, `p=0.0003` (DJIA `q=0.0086`, NDX `q=0.0239`).
+  - `MNST` (`n=26`): median `+1.68%`, mean `+2.02%`, win rate `80.8%`, Sharpe `0.597`, `p=0.0012` (NDX `q=0.0488`).
+- **Strong Non-FDR Contenders:** `PANW` (`+3.43%`, `85.7%` WR, `n=14`), `AVGO` (`+2.06%`, `70.6%` WR, `sh=0.590`, `n=17`), `NUE` (`+2.19%`, `sh=0.571`, `n=26`), `AMAT` (`+1.45%`, `73.1%` WR, `sh=0.546`), `TMO` (`+1.28%`, `76.9%` WR, `sh=0.505`), `AAPL` (`+1.91%`, `sh=0.491`).
+- **Cyber Monday Laggards:** `JD` (`-2.06%`), `FANG` (`-1.81%`), `DVN` (`-1.77%`), `CRM` (`-1.17%`), `INTU` (`-1.04%`).
 
-**Project Status:** ✅ All deliverables completed • ✅ Tests passing • ✅ Ready for production use
+### 3. Santa Claus Rally (`DJIA 7 Significant Stocks`)
+- `DIS` (`+2.32%` med, `73.1%` WR, `q=0.0257`, `sh=0.627`), `JPM` (`+2.13%`, `73.1%` WR, `q=0.0257`, `sh=0.648`), `V` (`+1.28%`, `n=18`, `77.8%` WR, `q=0.0489`), `CVX` (`+1.27%`, `76.9%` WR, `q=0.0489`), `VZ` (`+1.19%`, `61.5%` WR, `q=0.0489`), `MRK` (`+1.03%`, `73.1%` WR, `q=0.0489`), `WMT` (`+0.85%`, `76.9%` WR, `q=0.0489`).
 
 ---
 
-*If you find this research tool valuable, please consider starring the repository or contributing to its development.*
+## 📈 2025 Standalone Out-of-Sample Evaluation
+
+Because the original study covered 2000–2024, **2025 provides an untouched out-of-sample test** across all 3 windows:
+
+| 2025 Window | Index | Observed | EW Mean | EW Median | Win Rate | Benchmark 2025 | Top Performers 2025 | Bottom Performers 2025 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- | :--- |
+| **Thanksgiving**<br>`2025-11-24 → 2025-11-28` | DJIA | 30 | **+3.20%** | **+2.90%** | **90.0%** | `^DJI` +2.94% / `SPY` +3.12% | `INTC` +15.99%, `DOW` +9.03%, `GS` +6.09% | `PG` -1.29%, `VZ` -0.58%, `KO` -0.05% |
+| **Thanksgiving**<br>`2025-11-24 → 2025-11-28` | NASDAQ-100 | 95 | **+3.41%** | **+2.71%** | **86.3%** | `^NDX` +3.97% / `QQQ` +4.03% | `INTC` +15.99%, `AVGO` +15.88%, `MRVL` +13.90% | `ZS` -9.86%, `INTU` -4.70%, `WDAY` -4.48% |
+| **Thanksgiving**<br>`2025-11-24 → 2025-11-28` | S&P 500 | 260 | **+2.61%** | **+2.18%** | **86.5%** | `^GSPC` +3.20% / `SPY` +3.12% | `INTC` +15.99%, `AVGO` +15.88%, `MRVL` +13.90% | `ZS` -9.86%, `DE` -4.94%, `INTU` -4.70% |
+| **Cyber Monday**<br>`2025-11-24 → 2025-12-01` | DJIA | 30 | +2.54% | +2.29% | 80.0% | `^DJI` +2.02% / `SPY` +2.65% | `INTC` +14.41%, `DOW` +8.98%, `WMT` +5.86% | `PG` -1.77%, `VZ` -1.48%, `MCD` -1.16% |
+| **Cyber Monday**<br>`2025-11-24 → 2025-12-01` | NASDAQ-100 | 95 | +3.12% | +2.41% | 82.1% | `^NDX` +3.60% / `QQQ` +3.68% | `MRVL` +16.07%, `INTC` +14.41%, `AMAT` +14.31% | `ZS` -12.80%, `WDAY` -5.48%, `INTU` -5.07% |
+| **Cyber Monday**<br>`2025-11-24 → 2025-12-01` | S&P 500 | 260 | +1.94% | +1.44% | 70.4% | `^GSPC` +2.65% / `SPY` +2.65% | `MRVL` +16.07%, `INTC` +14.41%, `AMAT` +14.31% | `ZS` -12.80%, `WDAY` -5.48%, `INTU` -5.07% |
+| **Santa Rally**<br>`2025-12-24 → 2026-01-05` | DJIA | 30 | +1.57% | +0.58% | 56.7% | `^DJI` +1.14% / `SPY` -0.03% | `INTC` +11.94%, `NKE` +9.60%, `CVX` +8.96% | `MCD` -3.48%, `AMGN` -3.02%, `IBM` -2.89% |
+| **Santa Rally**<br>`2025-12-24 → 2026-01-05` | NASDAQ-100 | 95 | +0.35% | -0.25% | 47.4% | `^NDX` -0.71% / `QQQ` -0.64% | `ASML` +15.89%, `MU` +12.33%, `INTC` +11.94% | `PLTR` -9.90%, `TSLA` -7.54%, `GILD` -5.89% |
+| **Santa Rally**<br>`2025-12-24 → 2026-01-05` | S&P 500 | 260 | +0.82% | +0.49% | 57.7% | `^GSPC` -0.04% / `SPY` -0.03% | `SLB` +14.75%, `HAL` +13.31%, `MU` +12.33% | `PLTR` -9.90%, `TSLA` -7.54%, `DOCU` -6.43% |
+
+- **Strategy Baskets Out-of-Sample:** The conservative Thanksgiving basket (`MNST, AMZN, HD, NKE, VEEV, SHW, GOOGL, ROST`) averaged **`+2.62%`** (`87.5%` WR, 7/8); the aggressive basket (`AVGO, AMAT, ENPH, SHOP, PANW, DE`) hit **`83.3%`** WR (`AVGO +15.88%`, `DE -4.94%`). On Cyber Monday, `MNST` (`+5.19%`) and `AMZN` (`+5.09%`) delivered **`+5.14%`** avg (`100%` WR). In Santa Rally 2025, **7/7** significant DJIA names gained (avg `+2.40%`, led by `CVX +8.96%`).
+
+---
+
+## 📅 Thanksgiving 2026 Calendar & Practical Playbook
+
+**US Thanksgiving 2026 falls on Thursday, November 26, 2026 (NYSE closed).** Next week's exact trading schedule:
+
+| Window | Entry (Open) | Exit (Close) | Market Schedule Notes (ET) | Empirical Guidance (2000–2025) |
+| :--- | :---: | :---: | :--- | :--- |
+| **Thanksgiving (`days_before=3, days_after=1`)** | **Mon, Nov 23, 2026** (9:30 AM) | **Fri, Nov 27, 2026** (1:00 PM) | Closed Thu Nov 26; Black Friday half-day close at 1:00 PM ET | Broad EW & `^NDX`/`QQQ` peak edge (`QQQ` `p=0.0376`, EW `p ≤ 0.0279`) |
+| **Cyber Monday (`days_before=3, days_after=2`)** | **Mon, Nov 23, 2026** (9:30 AM) | **Mon, Nov 30, 2026** (4:00 PM) | Full session close on Cyber Monday | Broad index returns fade; selectively extend only `AMZN` / `MNST` |
+| **Santa Claus Rally (`5 before + 2 after`)** | **Thu, Dec 24, 2026** (9:30 AM) | **Tue, Jan 5, 2027** (4:00 PM) | Dec 24 early close 1:00 PM ET; Jan 1, 2027 closed | Focus on DJIA quality / BH-significant (`DIS, JPM, V, CVX, VZ, MRK, WMT`) |
+
+### Risk Management & Limitations
+- **Survivorship Bias:** Backtesting uses 2025/2026 index memberships back to 2000; 9 S&P 500 and 3 NASDAQ-100 symbols return no Yahoo Finance data.
+- **Tail Macro Shocks:** Seasonal tendencies can fail abruptly under macro shocks (e.g., Nov 2021 Omicron selloff: NASDAQ-100 EW `-3.79%`, 8.6% win rate; Nov 2011 Eurozone crisis: `-3.91%`).
+- **Execution Liquidity:** Black Friday closes at **1:00 PM ET** with lighter institutional volume; use limit orders around open/close auctions.
+- **Educational Purpose Only:** Historical seasonality does not guarantee future performance. Always conduct independent research before trading.
+
+---
+
+*For granular stock-level tables, year-by-year coverage, and full methodological documentation, see [`STATISTICAL_RESULTS_SUMMARY.md`](STATISTICAL_RESULTS_SUMMARY.md), [`EXECUTIVE_SUMMARY_CS.md`](EXECUTIVE_SUMMARY_CS.md), [`_thanks/`](_thanks/), [`_cyberm/`](_cyberm/), and [`_santa/`](_santa/).*

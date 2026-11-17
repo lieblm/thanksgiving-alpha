@@ -1,183 +1,47 @@
-# Santa Claus Rally: Souhrnné shrnutí
+# Exekutivní souhrn: Santa Claus Rally analýza (2000–2025)
 
-*Statisticky významné po Benjamini-Hochberg FDR korekci (α=0,05)*
-
----
-
-## Vítězové se statistickou významností
-
-### DIS (Walt Disney) ⭐
-- **Medián výnosu:** +2,55%
-- **Úspěšnost:** 72% (18 z 25 let)
-- **p-hodnota:** 0,037 (významné po korekci)
-- **Sharpe Ratio:** 0,631
-- **Sektor:** Spotřebitelské zboží (nepovinné)
-
-### JPM (JPMorgan Chase) ⭐
-- **Medián výnosu:** +1,97%
-- **Úspěšnost:** 72% (18 z 25 let)
-- **p-hodnota:** 0,037 (významné po korekci)
-- **Sharpe Ratio:** 0,641
-- **Sektor:** Finanční služby
-
-**Klíčový nález:** Toto jsou **jediné dvě akcie** napříč všemi třemi indexy, které prošly přísným statistickým testováním s korekcí pro mnohonásobné testování.
+**Období:** 26 let (2000–2025, včetně okna 2025–2026 končícího 5. ledna 2026)  
+**Okno:** Posledních 5 obchodních dnů roku + první 2 obchodní dny nového roku (`days_before=5, days_after=2`)  
+**Analyzovaná univerza:** DJIA (30), NASDAQ-100 (98), S&P 500 (269) — 244 unikátních hodnocených akcií (`min_trades=15`), 8 742 pozorování
 
 ---
 
-## Síla vzorce podle indexu
+## 🎯 Hlavní závěry
 
-**Pozitivní mediány výnosů:**
-- DJIA: 86,7% (26 z 30 akcií)
-- NASDAQ-100: 72,6% (53 ze 73 akcií)
-- S&P 500: 81,7% (187 z 229 akcií)
-
-**Širokospektrální efekt:** Přes 80% akcií vykazuje pozitivní mediánové výnosy v DJIA a S&P 500, což naznačuje rozšířený optimismus ke konci roku, avšak s koncentrovanou statistickou významností.
-
----
-
-## Top 5 výkonů podle indexu
-
-### DJIA Top 5
-1. **DIS** +2,55% (72% úspěšnost, p=0,037***)
-2. **JPM** +1,97% (72% úspěšnost, p=0,037***)
-3. CSCO +1,69% (64% úspěšnost)
-4. CAT +1,54% (60% úspěšnost)
-5. INTC +1,49% (56% úspěšnost)
-
-### NASDAQ-100 Top 5
-1. MU +3,69% (64% úspěšnost)
-2. ON +2,44% (68% úspěšnost)
-3. LULU +2,39% (61% úspěšnost)
-4. AMAT +2,05% (68% úspěšnost)
-5. CHTR +1,72% (73% úspěšnost)
-
-### S&P 500 Top 5
-1. CF +3,84% (70% úspěšnost)
-2. MU +3,69% (64% úspěšnost)
-3. WMB +3,24% (72% úspěšnost)
-4. SCHW +3,08% (68% úspěšnost)
-5. FCX +2,98% (64% úspěšnost)
+1. **DJIA soustřeďuje všech 7 statisticky významných titulů (`24.1 %` indexu):** Po opravě kalendáře NYSE Rule 7.2 (`sunday_to_monday` pro Nový rok v sobotu) a zvláštních uzavírek NYSE prochází přes 26 let Benjamini-Hochbergovou korekcí ($q < 0.05$) **7 z 29 hodnocených blue-chip akcií DJIA**:
+   - **`DIS`** (`+2.32 %` med, 73.1 % WR, $q=0.0257$, Sharpe 0.627)
+   - **`JPM`** (`+2.13 %` med, 73.1 % WR, $q=0.0257$, Sharpe **0.648**)
+   - **`V`** (`+1.28 %` med, **77.8 % WR**, `n=18`, $q=0.0489$, Sharpe 0.597)
+   - **`CVX`** (`+1.27 %` med, 76.9 % WR, $q=0.0489$, Sharpe 0.453)
+   - **`VZ`** (`+1.19 %` med, 61.5 % WR, $q=0.0489$, Sharpe 0.545)
+   - **`MRK`** (`+1.03 %` med, 73.1 % WR, $q=0.0489$, Sharpe 0.445)
+   - **`WMT`** (`+0.85 %` med, 76.9 % WR, $q=0.0489$, Sharpe 0.387)
+2. **Silná portfoliová a indexová sezónnost:** Rovnovážná portfolia DJIA (`+0.90 %` med, **`80.8 %` WR**, **`p = 0.0088`**) i S&P 500 (`+0.87 %` med, **`80.8 %` WR**, **`p = 0.0167`**) jsou statisticky významná, stejně jako široké benchmarky `^DJI` (`p = 0.0179`), `^GSPC` (`p = 0.0355`) a `SPY` (`p = 0.0279`). Portfolio DJIA poráží samotný `^DJI` v **`73.1 %` let** (`p = 0.0006`).
+3. **Out-of-sample validace 2025 (`2025-12-24 → 2026-01-05`):** Přestože indexy `SPY` (`-0.03 %`), `^GSPC` (`-0.04 %`) a `^NDX` (`-0.71 %`) mírně ztrácely, **všech 7 ze 7 statisticky významných akcií DJIA skončilo v zisku (`100 %` úspěšnost, průměr `+2.40 %`, medián `+1.63 %`)** v čele s `CVX` (`+8.96 %`), `JPM` (`+2.39 %`) a `MRK` (`+1.96 %`).
 
 ---
 
-## Sektoroví vítězové
+## 📊 Přehled výsledků napříč indexy (2000–2025)
 
-**1. Finanční služby** 🏦
-- JPM, SCHW, COF, AXP mezi nejlepšími
-- Dominují platební sítě a diverzifikované banky
-- Přebalancování portfolií ke konci roku pohání poptávku
+| Index | Hodnoceno / Vesmír | Kladný medián | EW Medián / Průměr | EW WR (`p_wilcox`) | BH-Sig ($q < 0.05$) | Benchmark Medián (`p`) | EW Alfa vs Index (`p`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
+| **DJIA** | 29 / 30 | 79.3 % (23/29) | **+0.90 %** / +1.10 % | **80.8 %** (**0.0088**) | **7 (24.1 %)** | `^DJI` +0.97 % (**0.0179**) | +0.19 % (73.1 %, **0.0006**) |
+| **NASDAQ-100** | 72 / 98 | 69.4 % (50/72) | +0.79 % / +1.09 % | 73.1 % (0.0553) | 0 | `^NDX` +0.76 % (0.1135) | +0.18 % (53.8 %, 0.3264) |
+| **S&P 500** | 227 / 269 | 74.4 % (169/227) | **+0.87 %** / +0.93 % | **80.8 %** (**0.0167**) | 0 | `^GSPC` +0.94 % (**0.0355**) | +0.14 % (61.5 %, 0.1638) |
 
-**2. Polovodiče** 💻
-- MU, AMAT, INTC vykazují silné vzorce
-- Paměťové a vybavovací akcie prosperují
-- Optimismus technologického sektoru pro příští rok
-
-**3. Spotřebitelské zboží (nepovinné)** 🛒
-- DIS (statisticky významný), LULU, ROST
-- Sváteční nálada a síla maloobchodu
-- Vedou zábava a specializovaný retail
-
-**4. Energie** ⚡
-- WMB, VLO, FCX, DVN v top 10 S&P 500
-- Komoditní expozice a pozice ke konci roku
+*Poznámka: V S&P 500/NASDAQ-100 dosahují nejvyššího Sharpe bez splnění FDR ($q=0.0959$ v S&P 500) například `KMI` (`n=15`, +2.31 %, 86.7 % WR, Sharpe 0.802), `MU` (+3.60 %, Sharpe 0.501), `WMB` (+3.20 %, Sharpe 0.598) a `COF` (+2.45 %, Sharpe 0.571).*
 
 ---
 
-## Proč DJIA vykazuje významnost (ostatní ne)
+## 📈 Výsledky 2025 a kalendář pro přelom let 2026–2027
 
-1. **Penalizace mnohonásobného testování:** DJIA testuje 30 akcií vs. 73 (NASDAQ) nebo 229 (S&P), což usnadňuje dosažení statistické významnosti
-2. **Složení vzorku:** Velké hodnotové akcie vhodnější pro pozice ke konci roku
-3. **Sektorový mix:** Finanční služby a spotřebitelské zboží DJIA odpovídají tezi Santa Rally
-4. **Nižší volatilita:** DIS a JPM vykazují konzistentní výnosy s příznivými rizikovými profily
+- **Sezóna 2025 (`2025-12-24 → 2026-01-05`):**
+  - **DJIA:** EW `+1.57 %` (`+0.58 %` med, `56.7 %` WR), `^DJI +1.14 %`. Lídři: `INTC +11.94 %`, `NKE +9.60 %`, `CVX +8.96 %`, `DOW +8.50 %`, `CAT +5.74 %`.
+  - **NASDAQ-100:** EW `+0.35 %` (`-0.25 %` med, `47.4 %` WR), `^NDX -0.71 %`. Lídři: `ASML +15.89 %`, `MU +12.33 %`, `INTC +11.94 %`; propadáky: `PLTR -9.90 %`, `TSLA -7.54 %`.
+  - **S&P 500:** EW `+0.82 %` (`+0.49 %` med, `57.7 %` WR), `^GSPC -0.04 %`. Lídři: `SLB +14.75 %`, `HAL +13.31 %`, `MU +12.33 %`.
+- **Kalendář Santa Claus Rally 2026–2027:**
+  - **Vstup (Open):** **Čtvrtek 24. prosince 2026 (09:30 ET)** *(zkrácená seance do 13:00 ET)*
+  - **Výstup (Close):** **Úterý 5. ledna 2027 (16:00 ET)** *(1. 1. 2027 je NYSE uzavřena)*
+- **Praktická alokace:** Historická i nedávná data upřednostňují hodnotové/cyklické blue chips z DJIA (`DIS, JPM, V, CVX, VZ, MRK, WMT`) oproti dříve silným růstovým titulům z Thanksgivingu (`TSLA` v Santa Rally `-3.41 %` med, `AVGO -1.66 %`, `NFLX -1.59 %`, `INTU -1.28 %`).
 
----
-
-## Investiční strategie
-
-### Konzervativní (nejvyšší jistota)
-**Cíl:** Pouze DIS, JPM
-- Obě statisticky významné (p<0,05 po korekci)
-- Očekávaný výnos: ~2,0-2,5% za 7 dnů
-- Úspěšnost: 72%
-- **Nejlepší pro:** Investory vyhýbající se riziku hledající pozice založené na důkazech
-
-### Vyvážená (střední jistota)
-**Cíl:** Top 10-15 výkonů s úspěšností 65%+
-- Polovodiče: MU, AMAT
-- Finanční služby: SCHW, COF, AXP
-- Spotřební: LULU, ROST
-- Očekávaný výnos: ~1,5-3,0% za 7 dnů
-- **Nejlepší pro:** Aktivní obchodníky se sektorovou diverzifikací
-
-### Agresivní (založená na vzorcích)
-**Cíl:** Sektorové koše (Tech, Finance, Energie)
-- Diverzifikovaná expozice napříč nejlepšími výkony
-- Očekávaný výnos: ~1,0-2,5% za 7 dnů
-- Vyšší volatilita, bez statistické záruky
-- **Nejlepší pro:** Spekulace na sezónní vzorec
-
----
-
-## Srovnání: Santa Rally vs. Thanksgiving
-
-| Metrika | Santa Rally | Thanksgiving |
-|---------|-------------|--------------|
-| Obchodní dny | 7 | 4-5 |
-| DJIA významné akcie | **2** | 0 |
-| DJIA top výnos | +2,55% (DIS) | +2,00% (AAPL) |
-| DJIA pozitivní % | 86,7% | 83,3% |
-| Síla efektu | **Silnější** | Střední |
-
-**Verdikt:** Santa Claus Rally poskytuje silnější statistické důkazy a může být spolehlivější pro systematické obchodní strategie.
-
----
-
-## Metodologie
-
-- **Statistický test:** Wilcoxonův test podepsaných pořadí (neparametrický)
-- **Korekce mnohonásobného testování:** Benjamini-Hochberg FDR (α=0,05)
-- **Velikost vzorku:** 25 pozorování na akcii (2000-2024)
-- **Výpočet výnosu:** Jednoduché výnosy (Uzavírací/Otevírací - 1) × 100
-- **Zdroj dat:** Yahoo Finance s automatickou úpravou
-- **Sváteční kalendář:** NYSE s 10 federálními svátky
-
----
-
-## Omezení
-
-1. **Bias přežití:** Pro historické období použity současné složky indexu
-2. **Velikost vzorku:** 25 let poskytuje omezenou statistickou sílu
-3. **Mnohonásobné testování:** Přísná penalizace pro širší indexy (S&P 500: 229 testů)
-4. **Transakční náklady:** Nezmodelovány; mohou snížit realizované výnosy
-5. **Tržní režim:** 2000-2024 zahrnuje mnohočetné cykly (tech bublina, finanční krize, COVID)
-
----
-
-## Klíčové závěry
-
-✅ **Santa Claus Rally je statisticky ověřený** u 2 akcií DJIA (vs. 0 u Thanksgiving)  
-✅ **Širokospektrální pozitivní vzorec** (81,7% akcií S&P 500 má pozitivní medián)  
-✅ **Vedou finanční služby a spotřebitelské zboží** se statistickou významností  
-✅ **Polovodiče vykazují silné vzorce** napříč všemi indexy  
-✅ **7denní okno poskytuje jasný vstup/výstup** pro taktické pozicování  
-⚠️ **Statistická významnost je vzácná** po správné korekci mnohonásobného testování  
-⚠️ **Žádná záruka budoucího výkonu** navzdory historickým vzorcům  
-
----
-
-## Další informace
-
-- **Úplná analýza:** [ANALYSIS_SANTA_RALLY_COMPARISON.md](_santa/ANALYSIS_SANTA_RALLY_COMPARISON.md)
-- **Repozitář:** https://github.com/lieblm/thanksgiving-alpha
-- **Metodologie:** [README.md](https://github.com/lieblm/thanksgiving-alpha/blob/main/README.md) pro technické detaily
-- **Citace:** [CITATION.cff](https://github.com/lieblm/thanksgiving-alpha/blob/main/CITATION.cff) pro akademické použití
-
----
-
-**Prohlášení o vyloučení odpovědnosti:** Tato analýza slouží pouze pro vzdělávací a výzkumné účely. Minulý výkon nezaručuje budoucí výsledky. Neposkytujeme investiční poradenství. Před investičními rozhodnutími se vždy poraďte s finančním poradcem.
-
----
-
-**Kontakt:** Martin Liebl (lieblm@gmail.com)  
-**Licence:** MIT  
-**Verze:** 1.0 (prosinec 2025)
+*Detailní srovnání a tabulky naleznete v [`_santa/ANALYSIS_SANTA_RALLY_COMPARISON.md`](_santa/ANALYSIS_SANTA_RALLY_COMPARISON.md) a [`EXECUTIVE_SUMMARY_SANTA_RALLY.md`](EXECUTIVE_SUMMARY_SANTA_RALLY.md).*

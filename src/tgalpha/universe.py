@@ -131,7 +131,6 @@ NASDAQ100_DEFAULT = [
     "ADSK",
     "NTES",
     "LULU",
-    "MELI",
     "ORLY",
     "MAR",
     "AZN",
@@ -196,7 +195,6 @@ SP500_DEFAULT = [
     "LYV",
     # Consumer Discretionary
     "AMZN",
-    "TSLA",
     "HD",
     "MCD",
     "NKE",
@@ -268,7 +266,7 @@ SP500_DEFAULT = [
     "ALGN",
     "ILMN",
     # Financials
-    "BRK.B",
+    "BRK-B",
     "JPM",
     "V",
     "MA",
@@ -439,13 +437,13 @@ SP500_DEFAULT = [
 
 def load_universe(spec: str) -> List[str]:
     if spec == "djia":
-        return DJIA_DEFAULT
+        return list(dict.fromkeys(DJIA_DEFAULT))
     if spec == "nasdaq100":
-        return NASDAQ100_DEFAULT
+        return list(dict.fromkeys(NASDAQ100_DEFAULT))
     if spec == "sp500":
-        return SP500_DEFAULT
+        return list(dict.fromkeys(SP500_DEFAULT))
     p = Path(spec)
     if p.suffix.lower() == ".csv" and p.exists():
         df = pl.read_csv(p)
-        return df["symbol"].to_list()
+        return list(dict.fromkeys(df["symbol"].to_list()))
     raise ValueError(f"Unsupported universe spec: {spec}")

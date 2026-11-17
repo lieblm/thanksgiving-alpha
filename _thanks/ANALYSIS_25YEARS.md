@@ -1,309 +1,98 @@
-# 25-Year Thanksgiving Seasonality Analysis
-## DJIA Constituents: 2000-2024
+# Dow Jones Industrial Average (DJIA): 26-Year Thanksgiving Seasonality Analysis (2000–2025)
 
-**Analysis Period:** 2000-2024 (25 years)  
-**Universe:** 30 DJIA Constituents (as of November 2025)  
-**Trading Window:** 3 business days before Thanksgiving → 1 business day after (Black Friday, a half-day session closing at 1:00 PM ET)  
-**Total Observations:** 718 stock-year combinations  
-**Data Completeness:** 96% (718 out of 750 possible observations)  
-**Filtering:** Minimum 10 observations required per stock
-
-**Methodology:**
-- **Return Calculation:** Simple returns (Close_after - Open_before) / Open_before
-- **Trading Calendar:** NYSE business days excluding 10 federal holidays
-- **Black Friday:** Counted as trading day (half-day session, 1:00 PM ET close)
-- **Data Source:** Yahoo Finance via yfinance library (auto_adjust=True)
-- **Statistical Tests:** See "Statistical Notes" section below
+**Index:** Dow Jones Industrial Average (`^DJI` / 30 Constituents)  
+**Period:** 2000–2025 (26 years, including 2025 standalone out-of-sample evaluation)  
+**Window:** `days_before = 3`, `days_after = 1` (Monday Open → Black Friday Close at 1:00 PM ET)  
+**Minimum Trades Filter:** `min_trades = 15` (`29` ranked stocks; `DOW` with `n = 7` excluded from ranking)  
+**Total Stock-Year Observations:** 749 across 30 symbols
 
 ---
 
-## Executive Highlights
+## 🎯 Executive Summary
 
-### Top 10 Performers (by Median Return)
-
-| Rank | Symbol | Company | Median Return | Avg Return | Win Rate | Years | Std Dev |
-|------|--------|---------|---------------|------------|----------|-------|---------|
-| 1 | AAPL | Apple | **+2.00%** | +1.79% | 68% | 25 | 4.03% |
-| 2 | AMZN | Amazon | **+1.69%** | +2.11% | 76% | 25 | 4.50% |
-| 3 | HD | Home Depot | **+1.26%** | +1.60% | 76% | 25 | 4.03% |
-| 4 | UNH | UnitedHealth | **+1.21%** | +1.69% | 72% | 25 | 4.43% |
-| 5 | NKE | Nike | **+1.14%** | +1.05% | 76% | 25 | 2.88% |
-| 6 | VZ | Verizon | **+1.09%** | +1.43% | 64% | 25 | 3.28% |
-| 7 | V | Visa | **+1.03%** | +0.89% | 59% | 17 | 3.23% |
-| 8 | CSCO | Cisco | **+0.95%** | +0.72% | 56% | 25 | 2.76% |
-| 9 | MCD | McDonald's | **+0.86%** | +0.91% | 72% | 25 | 2.01% |
-| 10 | WMT | Walmart | **+0.84%** | +0.64% | 64% | 25 | 2.34% |
-
-### Bottom 5 Performers
-
-| Rank | Symbol | Company | Median Return | Avg Return | Win Rate | Years | Std Dev |
-|------|--------|---------|---------------|------------|----------|-------|---------|
-| 26 | GS | Goldman Sachs | **-0.04%** | +1.30% | 44% | 25 | 8.70% |
-| 27 | JPM | JPMorgan Chase | **-0.13%** | +0.99% | 48% | 25 | 6.88% |
-| 28 | JNJ | Johnson & Johnson | **-0.24%** | -0.40% | 32% | 25 | 1.35% |
-| 29 | CRM | Salesforce | **-0.54%** | +0.87% | 38% | 21 | 7.22% |
+- **Broad Breadth:** **25 of 29 ranked DJIA stocks (86.2%)** exhibit a positive historical median return over 2000–2025, and **28 of 29 (96.6%)** show a positive mean return (`JNJ` is the lone exception at `-0.30%`).
+- **Portfolio-Level Statistical Significance Confirmed:** While **0 individual DJIA stocks** pass Benjamini-Hochberg FDR correction ($q < 0.05$) after 26 years — with 6 consumer/tech leaders tied right above the cutoff (`AAPL, AMZN, HD, NKE, MCD, WMT` at $q = 0.0571$) — the **Equal-Weighted (EW) DJIA portfolio is statistically significant** (`Wilcoxon p = 0.0110`), delivering a `+0.79%` median (`+0.86%` mean) and a `73.1%` annual win rate (19 of 26 positive years).
+- **Consistent Alpha over `^DJI`:** The equal-weighted 30-stock basket beats the price-weighted `^DJI` index (`+0.72%` median, `65.4%` WR, `p = 0.0907`) in **69.2% of years** (`+0.14%` median alpha, `+0.29%` mean alpha, paired Wilcoxon **`p = 0.0167`**).
+- **Strong 2025 Validation:** Thanksgiving 2025 (`2025-11-24 → 2025-11-28`) ranked as the **2nd best year in the 26-year record**, posting an EW mean of **`+3.20%`** (median **`+2.90%`**, **`90.0%`** win rate — 27 of 30 constituents positive), led by `INTC` (`+15.99%`) and `DOW` (`+9.03%`).
 
 ---
 
-## Key Insights
+## 📊 Portfolio & Benchmark Summary (2000–2025, `n = 26` Years)
 
-### 1. Technology Leadership
-- **AAPL and AMZN** dominate with consistently positive median returns (>1.5%)
-- **Technology sector** shows strongest Thanksgiving performance
-- **MSFT** shows lower median (+0.44%) despite being a tech leader
+| Series / Metric | `n` Years | Median Return | Mean Return | Win Rate / Beat Rate | Wilcoxon `p` | t-test `p` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **DJIA Equal-Weighted Portfolio** | 26 | **+0.79%** | **+0.86%** | **73.1%** (19/26) | **0.0110** | 0.0513 |
+| **Benchmark `^DJI`** | 26 | +0.72% | +0.57% | 65.4% (17/26) | 0.0907 | — |
+| **Benchmark `SPY`** | 26 | +0.62% | +0.64% | 69.2% (18/26) | 0.0679 | — |
+| **EW Alpha vs `^DJI`** | 26 | **+0.14%** | **+0.29%** | **69.2%** (18/26) | **0.0167** | — |
 
-### 2. Retail & Consumer
-- **HD, NKE, WMT, MCD** all show positive median returns
-- Likely benefiting from Black Friday retail anticipation (despite early 1:00 PM market close)
-- **Consumer discretionary stocks** perform well in this window
-
-### 3. Healthcare Strength
-- **UNH** ranks 4th with +1.21% median return and 72% win rate
-- Defensive characteristics provide stability
-
-### 4. Financial Sector Weakness
-- **GS and JPM** show negative median returns
-- High volatility (std dev >6%)
-- Lower win rates (44-48%)
-- Financials appear to underperform during holiday period
-
-### 5. Consistency Metrics
-- **Highest Win Rates:** AMZN, HD, NKE (76% each)
-- **Most Consistent:** MCD, PG (low volatility)
-- **Highest Volatility:** GS (8.70%), CRM (7.22%), JPM (6.88%)
+### Extreme & Recent Years (DJIA EW Portfolio)
+- **Top 3 Years:** `2008` (`+10.84%` mean), **`2025` (`+3.20%`)**, `2012` (`+3.07%`)
+- **Bottom 3 Years:** `2018` (`-4.07%`), `2011` (`-3.17%`), `2021` (`-1.96%` Omicron shock)
+- **Recent 6-Year Trajectory (2020–2025):**
+  - `2020`: Mean `+1.82%` (Med `+1.64%`, WR `73.3%`)
+  - `2021`: Mean `-1.96%` (Med `-1.46%`, WR `23.3%`)
+  - `2022`: Mean `+1.53%` (Med `+1.73%`, WR `83.3%`)
+  - `2023`: Mean `+1.38%` (Med `+1.24%`, WR `90.0%`)
+  - `2024`: Mean `+0.77%` (Med `+1.02%`, WR `80.0%`)
+  - `2025`: Mean **`+3.20%`** (Med **`+2.90%`**, WR **`90.0%`**)
 
 ---
 
-## Statistical Analysis
+## 📋 Complete 29-Stock Ranking (2000–2025)
 
-### Distribution of Returns
+Sorted by historical `median_return`, matching CLI default order (`ranking.sort_by: ["median_return", "win_rate", "avg_return"]`):
 
-**Positive Median Returns:** 25 out of 30 stocks (83%)  
-**Negative Median Returns:** 5 out of 30 stocks (17%)
+| Rank | Symbol | `n` | Median | Mean | Std Dev | Win Rate | Wilcoxon `p` | BH $q$-val | Sharpe (`rf=0.0004`) | 2025 Return |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | `AAPL` | 26 | **+2.27%** | +1.83% | 3.96% | 69.2% | 0.0076 | 0.0571 | +0.453 | +2.93% |
+| 2 | `AMZN` | 26 | **+1.78%** | +2.22% | 4.44% | **76.9%** | 0.0095 | 0.0571 | **+0.490** | +4.79% |
+| 3 | `HD` | 26 | **+1.38%** | +1.70% | 3.98% | **76.9%** | 0.0082 | 0.0571 | +0.417 | +4.30% |
+| 4 | `UNH` | 26 | **+1.31%** | +1.69% | 4.34% | 73.1% | 0.0167 | 0.0692 | +0.380 | +1.61% |
+| 5 | `NKE` | 26 | **+1.16%** | +1.14% | 2.86% | **76.9%** | 0.0088 | 0.0571 | +0.386 | +3.39% |
+| 6 | `V` | 18 | +1.14% | +0.92% | 3.14% | 61.1% | 0.0594 | 0.1434 | +0.282 | +1.58% |
+| 7 | `VZ` | 26 | +1.02% | +1.35% | 3.23% | 61.5% | 0.0263 | 0.0846 | +0.405 | -0.58% |
+| 8 | `HON` | 26 | +0.95% | +0.73% | 2.99% | 69.2% | 0.0865 | 0.1793 | +0.232 | +1.13% |
+| 9 | `BA` | 26 | +0.95% | +0.77% | 3.47% | 69.2% | 0.0553 | 0.1434 | +0.210 | +4.82% |
+| 10 | `MCD` | 26 | +0.89% | +0.91% | 1.97% | 73.1% | 0.0118 | 0.0571 | +0.444 | +0.92% |
+| 11 | `MMM` | 26 | +0.88% | +0.73% | 2.30% | 65.4% | 0.0247 | 0.0846 | +0.300 | +2.26% |
+| 12 | `AXP` | 26 | +0.87% | +0.64% | 5.55% | 61.5% | 0.2262 | 0.3280 | +0.107 | +3.29% |
+| 13 | `WMT` | 26 | +0.84% | +0.81% | 2.44% | 65.4% | 0.0118 | 0.0571 | +0.315 | +4.89% |
+| 14 | `CSCO` | 26 | +0.82% | +0.71% | 2.70% | 57.7% | 0.0950 | 0.1801 | +0.248 | +0.59% |
+| 15 | `MRK` | 26 | +0.73% | +0.55% | 2.58% | 57.7% | 0.1702 | 0.2742 | +0.197 | +5.76% |
+| 16 | `CAT` | 26 | +0.73% | +0.81% | 3.76% | 65.4% | 0.1289 | 0.2199 | +0.204 | +4.28% |
+| 17 | `CVX` | 26 | +0.54% | +0.53% | 3.23% | 65.4% | 0.0787 | 0.1755 | +0.152 | +0.87% |
+| 18 | `IBM` | 26 | +0.50% | +0.83% | 2.42% | 57.7% | 0.0398 | 0.1154 | +0.328 | +3.14% |
+| 19 | `MSFT` | 26 | +0.48% | +0.07% | 2.23% | 57.7% | 0.3264 | 0.4116 | +0.014 | +3.58% |
+| 20 | `KO` | 26 | +0.30% | +0.51% | 1.93% | 57.7% | 0.0994 | 0.1801 | +0.245 | -0.05% |
+| 21 | `TRV` | 26 | +0.28% | +0.57% | 2.99% | 53.8% | 0.1970 | 0.3007 | +0.178 | +0.99% |
+| 22 | `AMGN` | 26 | +0.28% | +0.49% | 3.19% | 53.8% | 0.3633 | 0.4323 | +0.141 | +2.86% |
+| 23 | `DIS` | 26 | +0.07% | +0.16% | 2.55% | 53.8% | 0.2999 | 0.3953 | +0.048 | +0.37% |
+| 24 | `INTC` | 26 | +0.07% | +0.98% | 4.39% | 53.8% | 0.2658 | 0.3671 | +0.215 | **+15.99%** |
+| 25 | `PG` | 26 | +0.00% | +0.03% | 1.55% | 50.0% | 0.5497 | 0.5703 | -0.008 | -1.29% |
+| 26 | `GS` | 26 | -0.04% | +1.48% | 8.58% | 46.2% | 0.3727 | 0.4323 | +0.168 | +6.09% |
+| 27 | `JPM` | 26 | -0.04% | +1.14% | 6.79% | 50.0% | 0.4503 | 0.5023 | +0.162 | +4.98% |
+| 28 | `JNJ` | 26 | -0.20% | -0.30% | 1.42% | 34.6% | 0.9006 | 0.9006 | -0.237 | +2.22% |
+| 29 | `CRM` | 22 | -0.33% | +0.90% | 7.05% | 40.9% | 0.5506 | 0.5703 | +0.122 | +1.41% |
 
-### Win Rate Distribution
-- **>70% Win Rate:** 6 stocks (AMZN, HD, UNH, NKE, MCD)
-- **60-70% Win Rate:** 7 stocks
-- **50-60% Win Rate:** 11 stocks
-- **<50% Win Rate:** 6 stocks
-
-### Volatility Tiers
-- **Low Vol (<2.5%):** PG, JNJ, MCD, INTC, KO, MMM
-- **Medium Vol (2.5-4%):** Most stocks (18 stocks)
-- **High Vol (>6%):** GS, JPM, CRM
-
----
-
-## Sector Performance Summary
-
-| Sector | Top Performer | Median Return | Avg Win Rate |
-|--------|---------------|---------------|--------------|
-| Technology | AAPL (+2.00%) | +1.02% | 61% |
-| Consumer Discretionary | AMZN (+1.69%) | +0.90% | 69% |
-| Healthcare | UNH (+1.21%) | +0.52% | 60% |
-| Consumer Staples | WMT (+0.84%) | +0.44% | 61% |
-| Industrials | HON (+0.78%) | +0.45% | 63% |
-| Energy | CVX (+0.49%) | +0.49% | 60% |
-| Financials | AXP (+0.82%) | -0.08% | 46% |
-
----
-
-## Risk-Return Profile
-
-### Best Risk-Adjusted Returns (Sharpe-like)
-1. **NKE:** +1.14% median / 2.88% std = 0.40 ratio
-2. **AAPL:** +2.00% median / 4.03% std = 0.50 ratio
-3. **MCD:** +0.86% median / 2.01% std = 0.43 ratio
-
-### Highest Risk, Lowest Return
-1. **GS:** -0.04% median / 8.70% std
-2. **CRM:** -0.54% median / 7.22% std
-3. **JPM:** -0.13% median / 6.88% std
+*Excluded from ranking (`n < 15`): `DOW` (`n = 7`, IPO 2019; 2025 return `+9.03%`). Note that `NVDA` (`NVDA` is in NASDAQ-100 / S&P 500 rather than the 30-symbol `DJIA_DEFAULT` snapshot in `universe.py`, while `INTC`, `VZ`, `WBA` historical constituents remain tracked).*
 
 ---
 
-## Data Quality Notes
+## 📦 Data Coverage Milestones (Universe Size = 30)
 
-### Missing Data
-- **CRM (Salesforce):** Only 21 years (IPO: 2004)
-- **V (Visa):** Only 17 years (IPO: 2008)
-- **DOW:** Missing most years (recent DJIA addition)
-- **BA (Boeing):** 24 years (1 timeout error)
-
-### Survivorship Considerations
-- Analysis uses **current DJIA constituents** (as of November 2025)
-- Excludes companies that were removed from the index during 2000-2024 period
-- This may introduce positive bias, though magnitude is difficult to quantify without historical constituent data
-- Future analyses should consider point-in-time membership for unbiased estimates
-
-### Data Completeness by Universe
-- **DJIA:** 718 observations out of 750 possible (96% completeness)
-- Highest completeness among the three indices analyzed (vs. S&P 500: 89%, NASDAQ-100: 79%)
-- Mature, stable index membership contributes to excellent data coverage
+- **Average Completeness (2000–2025):** **96.0%** (`749` observations across `30` symbols; `27` stocks have all `26` years).
+- **Milestones:** `2000`: 27/30 (**90.0%**), `2005`: 28/30 (**93.3%**), `2010–2015`: 29/30 (**96.7%**), `2020–2025`: 30/30 (**100.0%**).
 
 ---
 
-## Returns Specification
+## 📅 2025 Standalone Recap & 2026 DJIA Playbook
 
-**Important:** All returns reported in this analysis are **gross returns** (calculated from close-to-close prices without adjustments).
-
-**Gross vs. Net Returns:**
-- **Gross returns** = Price change only (Open → Close)
-- **Net returns** = Gross returns minus transaction costs
-
-**Transaction costs not included:**
-- Bid-ask spreads (typically 0.01-0.05% for liquid DJIA stocks)
-- Commissions (varies by broker, often zero for retail traders)
-- Market impact for large orders (depends on position size)
-- Slippage on market orders
-
-**Implication:** Actual trading returns will be lower than reported gross returns. For small retail positions, the difference is typically minor (0.05-0.15%). For institutional size, costs can be more significant.
-
----
-
-## Trading Implications
-
-### Long Candidates (Positive Edge)
-- **High Conviction:** AAPL, AMZN, HD (>1.5% median, >68% win rate)
-- **Moderate Conviction:** UNH, NKE, VZ (1-1.5% median, >59% win rate)
-- **Low Volatility:** MCD, NKE, WMT (stable, consistent)
-
-### Avoid / Short Candidates
-- **Negative Edge:** JNJ, JPM, GS, CRM (negative median returns)
-- **High Volatility, Low Return:** GS, CRM (poor risk-reward)
-
-### Portfolio Construction
-- **Diversified Basket:** Top 10 stocks by median return
-- **Risk Management:** Avoid high-volatility financials
-- **Sector Tilt:** Overweight technology & consumer discretionary
-
----
-
-## Comparison: 5-Year vs 25-Year Results
-
-### Changes in Rankings
-
-| Stock | 5-Yr Rank | 25-Yr Rank | Change |
-|-------|-----------|------------|--------|
-| BA | 1st | 14th | ↓ 13 |
-| CVX | 2nd | 17th | ↓ 15 |
-| VZ | 3rd | 6th | ↑ 3 |
-| AAPL | - | 1st | New Top |
-| AMZN | - | 2nd | New Top |
-
-**Key Observation:** Short-term (5-year) leaders like BA and CVX show regression to the mean over longer periods. Technology stocks (AAPL, AMZN) demonstrate sustained outperformance over 25 years.
-
----
-
-## Conclusions
-
-1. **Thanksgiving Effect Exists:** 83% of stocks show positive median returns during the analysis window
-
-2. **Technology Dominance:** Tech sector shows strongest and most consistent performance
-
-3. **Retail Anticipation:** Consumer-facing stocks benefit from Black Friday retail expectations (despite half-day trading session closing at 1:00 PM ET)
-
-4. **Financial Underperformance:** Banks and financial services show weakness during holiday period
-
-5. **Statistical Robustness:** With 25 years of data and 718 observations across 30 stocks, empirical patterns show consistency over multiple economic cycles
-
-6. **Risk Considerations:** 
-   - Past performance doesn't guarantee future results
-   - Each stock has maximum 25 observations (limited sample size for individual securities)
-   - Survivorship bias present (current DJIA constituents only)
-   - Gross returns reported; transaction costs will reduce actual net returns
-   - Market conditions and participant behavior evolve over time
-   - Holiday effect may diminish as more market participants become aware
-
----
-
-## Academic Context
-
-This analysis aligns with established literature on calendar anomalies and holiday effects in financial markets:
-
-- **Lakonishok & Smidt (1988)** documented significant positive returns around major US holidays in their 90-year study
-- **Ariel (1990)** specifically identified pre-holiday effects including Thanksgiving
-- **Brockman & Michayluk (1998)** confirmed persistence of holiday effects through the 1990s
-
-Our findings of 83% positive median returns during the Thanksgiving window are consistent with this academic literature, though readers should note that:
-- Some calendar anomalies have diminished after publication (Market efficiency increases)
-- Transaction costs and market impact can erode observed patterns
-- Statistical significance testing with multiple hypothesis correction is essential
-
-**For complete academic references and methodology, see:** [REFERENCES.md](../REFERENCES.md)
-
----
-
-## Statistical Notes
-
-**Methodology:**
-- **Returns:** Simple returns (not log returns): (Close - Open) / Open
-- **Median preferred over mean:** More robust to outliers
-- **Win rate:** Percentage of years with positive returns
-- **Standard deviation:** Annualized volatility proxy (though based on single observation per year)
-
-**Statistical Significance:**
-Future analyses should include:
-- Bootstrap confidence intervals for median and mean returns
-- Wilcoxon signed-rank test (non-parametric test vs. zero)
-- Benjamini-Hochberg correction for multiple testing (30 stocks)
-- Effect size measures (Cohen's d)
-- Sharpe ratio calculations for risk-adjusted assessment
-
-The enhanced analytical framework with these statistical tests is now available in the codebase (see `src/tgalpha/stats_tests.py`).
-
----
-
-## Recommendations
-
-**For Researchers:**
-- Extend analysis to S&P 500 for broader validation ✅ **(COMPLETED - see ANALYSIS_SP500_25YEARS.md)**
-- Test alternative windows (e.g., 5 days before/after, 2 days before/after)
-- Analyze sector rotation patterns and factor exposures
-- Implement statistical significance testing ✅ **(COMPLETED - see stats_tests.py module)**
-- Consider point-in-time index membership to eliminate survivorship bias
-- Compare holiday effect across different economic regimes (recession vs. expansion)
-
-**For Traders:**
-- **Long candidates (empirical edge):** AAPL, AMZN, HD, UNH, NKE
-- **Avoid/short candidates:** JNJ, GS, JPM during this window
-- Use appropriate position sizing and risk management
-- Account for transaction costs in strategy design (bid-ask spreads, commissions, slippage)
-- Consider that reported returns are gross; net returns will be lower
-- Be aware of reduced liquidity on Black Friday half-day session (1:00 PM ET close)
-
-**For Portfolio Managers:**
-- Tactical tilt toward technology & consumer discretionary
-- Reduce financial sector exposure around Thanksgiving
-- Consider this as one factor among many in allocation decisions
-- Backtest with realistic trading costs and market impact
-- Monitor whether effect persists or diminishes over time
-- Use statistical significance tests to validate any trading signals
-
----
-
-## Appendix: Full Dataset
-
-**Files Generated:**
-- `data/outputs/ranking.csv` - Full results table (Excel-compatible)
-- `data/outputs/ranking.parquet` - Compressed binary format (for big data analytics)
-- `data/outputs/ranking.html` - Web-viewable formatted table
-
-**Configuration Used:** `configs/djia_25years.yaml`
-
-**Analysis Date:** November 6, 2025
-
-**Command to Reproduce:**
-```bash
-python -m tgalpha.cli configs/djia_25years.yaml --top=30 --show-coverage
-```
-
-**Related Analyses:**
-- [S&P 500 25-Year Analysis](ANALYSIS_SP500_25YEARS.md) - 264 stocks, 5,879 observations
-- [NASDAQ-100 25-Year Analysis](ANALYSIS_NASDAQ100_25YEARS.md) - 96 stocks, 1,904 observations
-- [Executive Summary](../EXECUTIVE_SUMMARY.md) - Cross-index synthesis with 8,501 total observations
-- [Academic References](../REFERENCES.md) - 10 citations including Lakonishok & Smidt (1988)
-
----
-
-**Disclaimer:** This analysis is for informational and research purposes only. It is not financial advice. All returns reported are gross returns that do not account for transaction costs, taxes, or other real-world trading expenses. Past performance does not guarantee future results. Trading and investing involve risk of loss. Consult with a qualified financial advisor before making investment decisions. The authors make no representations about the accuracy or completeness of this analysis and disclaim all liability for any losses arising from reliance on this information.
+- **2025 Window (`2025-11-24 → 2025-11-28`):**
+  - EW Basket: Mean **`+3.20%`**, Median **`+2.90%`**, Win Rate **`90.0%`** (outperformed `^DJI +2.94%` and `SPY +3.12%`).
+  - Leaders: `INTC` (`+15.99%`), `DOW` (`+9.03%`), `GS` (`+6.09%`), `MRK` (`+5.76%`), `JPM` (`+4.98%`), `WMT` (`+4.89%`), `BA` (`+4.82%`), `AMZN` (`+4.79%`), `HD` (`+4.30%`), `CAT` (`+4.28%`).
+  - Laggards: `PG` (`-1.29%`), `VZ` (`-0.58%`), `KO` (`-0.05%`), `DIS` (`+0.37%`), `CSCO` (`+0.59%`).
+- **2026 Schedule (`Thu Nov 26, 2026` Thanksgiving):**
+  - **Entry:** Monday, **November 23, 2026 (9:30 AM ET Open)**
+  - **Exit:** Friday, **November 27, 2026 (1:00 PM ET Close — Black Friday half-day)**
+  - **Highest-Conviction DJIA Core:** Equal-weight basket of consumer/tech leaders with `pbh = 0.0571` (`AMZN`, `HD`, `NKE`, `AAPL`, `MCD`, `WMT`) — all 6 finished positive in 2025 (`+0.92%` to `+4.89%`). Avoid historically weak `JNJ` (`34.6%` WR, `-0.20%` med) and `CRM` (`40.9%` WR, `-0.33%` med).

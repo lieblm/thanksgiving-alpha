@@ -5,11 +5,14 @@ Provides functions to compute and display data completeness by year.
 """
 
 import polars as pl
-from typing import List, Tuple
+from typing import List, Tuple, Optional
 
 
 def compute_coverage_by_year(
-    rows: List[Tuple[str, int, float]], start_year: int, end_year: int
+    rows: List[Tuple[str, int, float]],
+    start_year: int,
+    end_year: int,
+    universe_size: Optional[int] = None,
 ) -> pl.DataFrame:
     """
     Compute number of valid tickers per year.
@@ -18,6 +21,8 @@ def compute_coverage_by_year(
         rows: List of (symbol, year, return) tuples
         start_year: Start of analysis period
         end_year: End of analysis period
+        universe_size: Total number of unique symbols in the configured universe.
+            If omitted, falls back to unique symbols observed in rows.
 
     Returns:
         DataFrame with columns: year, n_stocks, pct_complete
@@ -26,20 +31,24 @@ def compute_coverage_by_year(
     if not rows:
         return pl.DataFrame({"year": [], "n_stocks": [], "pct_complete": []})
 
-    # Create DataFrame
+    # Create DataFrame and deduplicate (symbol, year)
     df = pl.DataFrame(
         {
             "symbol": [r[0] for r in rows],
             "year": [r[1] for r in rows],
             "ret": [r[2] for r in rows],
         }
-    )
+    ).unique(subset=["symbol", "year"], keep="first")
 
     # Count unique symbols per year
     coverage = df.group_by("year").agg([pl.n_unique("symbol").alias("n_stocks")]).sort("year")
 
-    # Get total unique symbols in dataset
-    total_symbols = df["symbol"].n_unique()
+    # Use universe_size when provided, otherwise fall back to observed unique symbols
+    total_symbols = (
+        universe_size
+        if universe_size is not None and universe_size > 0
+        else df["symbol"].n_unique()
+    )
 
     # Add percentage completeness
     coverage = coverage.with_columns(

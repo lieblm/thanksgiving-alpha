@@ -4,7 +4,24 @@ from pandas.tseries.holiday import (
     USFederalHolidayCalendar,
     Holiday,
     nearest_workday,
+    sunday_to_monday,
     GoodFriday,
+)
+
+# Historical unscheduled full-day NYSE market closures (2000-2025)
+NYSE_SPECIAL_CLOSURES = pd.DatetimeIndex(
+    [
+        "2001-09-11",  # 9/11 attacks
+        "2001-09-12",
+        "2001-09-13",
+        "2001-09-14",
+        "2004-06-11",  # National Day of Mourning for Ronald Reagan
+        "2007-01-02",  # National Day of Mourning for Gerald Ford
+        "2012-10-29",  # Hurricane Sandy
+        "2012-10-30",
+        "2018-12-05",  # National Day of Mourning for George H.W. Bush
+        "2025-01-09",  # National Day of Mourning for Jimmy Carter
+    ]
 )
 
 
@@ -27,7 +44,8 @@ class NYSECalendar(USFederalHolidayCalendar):  # type: ignore[misc]
     """
 
     rules = [
-        Holiday("NewYearsDay", month=1, day=1, observance=nearest_workday),
+        # Per NYSE Rule 7.2, if New Year's Day falls on a Saturday, Friday Dec 31 is NOT a holiday
+        Holiday("NewYearsDay", month=1, day=1, observance=sunday_to_monday),
         # MLK Day: 3rd Monday in January
         Holiday("MLKDay", month=1, day=15, offset=pd.DateOffset(weekday=0)),
         # Presidents Day: 3rd Monday in February
@@ -35,7 +53,13 @@ class NYSECalendar(USFederalHolidayCalendar):  # type: ignore[misc]
         GoodFriday,
         # Memorial Day: Last Monday in May
         Holiday("MemorialDay", month=5, day=25, offset=pd.DateOffset(weekday=0)),
-        Holiday("Juneteenth", month=6, day=19, observance=nearest_workday),
+        Holiday(
+            "Juneteenth",
+            month=6,
+            day=19,
+            observance=nearest_workday,
+            start_date="2022-01-01",
+        ),
         Holiday("IndependenceDay", month=7, day=4, observance=nearest_workday),
         # Labor Day: First Monday in September
         Holiday("LaborDay", month=9, day=1, offset=pd.DateOffset(weekday=0)),
@@ -58,7 +82,7 @@ def us_trading_calendar(start: date, end: date) -> pd.DatetimeIndex:
     nyse_cal = NYSECalendar()
     all_days = pd.bdate_range(start=start, end=end, freq="C")
     holidays = nyse_cal.holidays(start=start, end=end)
-    trading_days = all_days.difference(holidays)
+    trading_days = all_days.difference(holidays).difference(NYSE_SPECIAL_CLOSURES)
     return trading_days
 
 

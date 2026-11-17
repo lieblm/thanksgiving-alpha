@@ -5,8 +5,8 @@ authors:
     given-names: "Martin"
     email: "lieblm@gmail.com"
 title: "Thanksgiving-Alpha: Seasonality Research Tool for US Thanksgiving Stock Performance"
-version: 1.0.1
-date-released: 2025-11-17
+version: 1.1.0
+date-released: 2026-11-17
 url: "https://github.com/lieblm/thanksgiving-alpha"
 repository-code: "https://github.com/lieblm/thanksgiving-alpha"
 keywords:
@@ -23,11 +23,15 @@ keywords:
   - Python
 license: MIT
 abstract: >
-  A reproducible research tool for analyzing stock performance patterns 
-  around US Thanksgiving. Provides configurable analysis windows (traditional
-  Thanksgiving/Black Friday and extended Cyber Monday), proper NYSE trading 
-  calendar handling, and comprehensive statistical outputs. Includes 25-year 
-  historical analysis across three major US indices (DJIA, NASDAQ-100, S&P 500)
-  showing significant seasonality effects. Cyber Monday window analysis reveals
-  10 statistically significant stocks (2.8%) after FDR correction across 374 
-  total stocks analyzed.
+  A reproducible research tool for analyzing stock performance patterns
+  around US holidays (Thanksgiving/Black Friday, Cyber Monday, and Santa
+  Claus Rally). Provides configurable NYSE trading-day windows, proper
+  NYSE holiday calendar handling (including Rule 7.2 New Year's Day
+  precedent and special closures), and rigorous statistical outputs with
+  bootstrap confidence intervals and Benjamini-Hochberg FDR correction.
+  Includes 26-year historical analysis (2000-2025) across three major US
+  indices (DJIA, NASDAQ-100, S&P 500; 297 unique stocks, 262 ranked in
+  Thanksgiving/Cyber Monday and 244 in Santa Rally), confirming significant
+  equal-weighted portfolio seasonality in Thanksgiving, 2 BH-significant
+  stocks (AMZN, MNST) in the corrected Cyber Monday window (days_after=2),
+  and 7 BH-significant DJIA stocks in the Santa Claus Rally window.
