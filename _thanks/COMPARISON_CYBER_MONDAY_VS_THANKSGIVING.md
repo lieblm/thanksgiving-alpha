@@ -1,6 +1,6 @@
-# Empirical Comparison: Thanksgiving (`days_after=1`) vs. Cyber Monday (`days_after=2`) (2000–2025)
+# Empirical Comparison: Thanksgiving (`days_after=1`) vs. Cyber Monday (`days_after=2`) (2000–2026)
 
-**Study Period:** 26 years (2000–2025), across DJIA (30), NASDAQ-100 (98), and S&P 500 (269)  
+**Study Period:** 27 years (2000–2026), across DJIA (30), NASDAQ-100 (98), and S&P 500 (269)  
 **Shared Entry:** 3 NYSE trading days before Thanksgiving (**Monday Open**)  
 **Two Exit Horizons:**
 - **Thanksgiving (`days_after = 1`):** **Black Friday Close** (1:00 PM ET half-day)
@@ -8,64 +8,46 @@
 
 ---
 
-## 🎯 Core Empirical Conclusion: Broad Indices Peak on Black Friday; Only Select Leaders Extend to Cyber Monday
+## 🎯 Core Empirical Conclusion (2000–2026)
 
-Comparing the 26-year evidence on equal-weighted baskets, cap-weighted benchmarks, and 262 individual ranked stocks reveals a sharp structural contrast between Friday Close and Monday Close:
+Adding the completed **2026** season reinforces the core structural pattern while introducing two important 27-year milestones:
 
-1. **Broad-Market Momentum Decays After Black Friday:** Across every universe and benchmark, median returns, mean returns, and annual win rates **drop meaningfully** when holding over the weekend to Cyber Monday Close.
-2. **Yet Single-Stock Statistical Power Shifts:** On Black Friday Close (`days_after=1`), broad market gains make **0 individual stocks** pass Benjamini-Hochberg FDR ($q < 0.05$), even though all 3 EW portfolios are significant (`p <= 0.0279`). By Cyber Monday Close (`days_after=2`), while broad indices consolidate, **`AMZN`** and **`MNST`** widen their gap enough to achieve **strict BH-FDR significance ($q < 0.05$)**.
+1. **Broad Indices Still Peak on Black Friday Close:** Across all 3 universes, Equal-Weighted and cap-weighted medians are higher on Black Friday Close than on Cyber Monday Close (`^DJI` +0.80% → +0.26%, `^NDX` +1.11% → +0.60%, `^GSPC` +0.76% → +0.43%).
+2. **DJIA & Cyber Monday Statistical Significance Expanded in 2026:** On **Black Friday Close**, **6 DJIA constituents (`AAPL, HD, NKE, MCD, WMT, UNH`)** now pass Benjamini-Hochberg FDR ($q < 0.05$). Through **Cyber Monday Close**, **all 3 Equal-Weighted portfolios now achieve `p < 0.05`** (`p = 0.0346` DJIA, `p = 0.0170` NDX, `p = 0.0477` S&P 500), while **`AMZN`** remains the lone single-stock BH-FDR survivor (`q = 0.0133` DJIA, `q = 0.0373` NDX).
 
 ---
 
-## 📊 Side-by-Side Portfolio & Benchmark Comparison (2000–2025)
+## 📊 Side-by-Side Portfolio & Benchmark Comparison (2000–2026)
 
 | Metric / Series | Thanksgiving (`Mon Open → Black Fri Close`) | Cyber Monday (`Mon Open → Cyber Mon Close`) | Change (`Mon − Fri`) |
 | :--- | :---: | :---: | :---: |
-| **DJIA EW Portfolio** | **+0.79%** med / +0.86% mean / 73.1% WR (**`p=0.0110`**) | +0.53% med / +0.45% mean / 61.5% WR (`p=0.0582`) | -0.26% med / -11.6 pp WR |
-| **DJIA `^DJI` Benchmark** | +0.72% med / +0.57% mean / 65.4% WR (`p=0.0907`) | +0.25% med / +0.09% mean / 57.7% WR (`p=0.3355`) | -0.47% med / `^DJI` fades |
-| **DJIA EW Alpha vs `^DJI`** | +0.14% med / 69.2% beat (**`p=0.0167`**) | **+0.23% med** / 65.4% beat (**`p=0.0055`**) | EW resists Monday fade |
-| **DJIA BH-Sig Stocks ($q < 0.05$)** | **0 / 29** (floor `q=0.0571`) | **1 / 29 (`AMZN`, `q=0.0086`)** | +1 (`AMZN`) |
-| **NASDAQ-100 EW Portfolio** | **+1.28%** med / +1.01% mean / 73.1% WR (**`p=0.0279`**) | +0.70% med / +0.72% mean / 69.2% WR (**`p=0.0279`**) | -0.58% med / -3.9 pp WR |
-| **NASDAQ-100 `^NDX` Benchmark** | **+1.12%** med / +0.73% mean / 65.4% WR (**`p=0.0334`**) | +0.47% med / +0.46% mean / 61.5% WR (`p=0.1236`) | -0.65% med (loses `p<0.05`) |
-| **NASDAQ-100 `QQQ` Benchmark** | **+1.06%** med / +0.70% mean / 61.5% WR (**`p=0.0376`**) | +0.71% med / +0.52% mean / 65.4% WR (`p=0.0994`) | -0.35% med |
-| **NASDAQ-100 BH-Sig ($q < 0.05$)** | **0 / 81** (`MNST q=0.1078`) | **2 / 81 (`AMZN 0.0239`, `MNST 0.0488`)** | +2 (`AMZN, MNST`) |
-| **S&P 500 EW Portfolio** | **+0.73%** med / +0.99% mean / 73.1% WR (**`p=0.0279`**) | +0.40% med / +0.39% mean / 61.5% WR (`p=0.0750`) | -0.33% med / -11.6 pp WR |
-| **S&P 500 `^GSPC` Benchmark** | +0.71% med / +0.73% mean / 65.4% WR (`p=0.0714`) | +0.31% med / +0.24% mean / 57.7% WR (`p=0.2496`) | -0.40% med |
-| **S&P 500 EW Alpha vs `^GSPC`** | **+0.29% med** / 69.2% beat (**`p=0.0247`**) | +0.09% med / 61.5% beat (`p=0.1135`) | Alpha weakens Monday |
-| **Stocks with Positive Median (%)** | **86.2% / 90.1% / 90.5%** (DJIA / NDX / S&P) | 65.5% / 72.8% / 62.4% (DJIA / NDX / S&P) | -17 to -28 pp breadth drop |
+| **DJIA EW Portfolio** | **+0.80%** med / +0.97% mean / 74.1% WR (**`p=0.0065`**) | +0.60% med / +0.57% mean / 63.0% WR (**`p=0.0346`**) | -0.20% med / -11.1 pp WR |
+| **DJIA `^DJI` Benchmark** | +0.80% med / +0.67% mean / 66.7% WR (`p=0.0613`) | +0.26% med / +0.20% mean / 59.3% WR (`p=0.2423`) | -0.54% med / `^DJI` fades |
+| **DJIA EW Alpha vs `^DJI`** | +0.17% med / 70.4% beat (**`p=0.0093`**) | **+0.23% med** / 66.7% beat (**`p=0.0038`**) | EW resists Monday fade |
+| **DJIA BH-Sig Stocks ($q < 0.05$)** | **6 / 29 (`AAPL,HD,NKE,MCD,WMT,UNH`)** | **1 / 29 (`AMZN`, `q=0.0133`)** | -5 (`AMZN` rises to #1 sig) |
+| **NASDAQ-100 EW Portfolio** | **+1.29%** med / +1.04% mean / 74.1% WR (**`p=0.0205`**) | +0.71% med / +0.76% mean / 70.4% WR (**`p=0.0170`**) | -0.58% med / -3.7 pp WR |
+| **NASDAQ-100 `^NDX` Benchmark** | **+1.11%** med / +0.69% mean / 63.0% WR (**`p=0.0366`**) | +0.60% med / +0.47% mean / 63.0% WR (`p=0.1054`) | -0.51% med |
+| **NASDAQ-100 `QQQ` Benchmark** | **+1.01%** med / +0.64% mean / 59.3% WR (**`p=0.0407`**) | +0.63% med / +0.51% mean / 66.7% WR (`p=0.0888`) | -0.38% med |
+| **NASDAQ-100 BH-Sig ($q < 0.05$)** | **0 / 81** (`MNST/AAPL/ROST q=0.0973`) | **1 / 81 (`AMZN q=0.0373`)** | +1 (`AMZN`) |
+| **S&P 500 EW Portfolio** | **+0.76%** med / +1.06% mean / 74.1% WR (**`p=0.0181`**) | +0.65% med / +0.48% mean / 63.0% WR (**`p=0.0477`**) | -0.11% med / -11.1 pp WR |
+| **S&P 500 `^GSPC` Benchmark** | +0.76% med / +0.74% mean / 66.7% WR (`p=0.0555`) | +0.43% med / +0.29% mean / 59.3% WR (`p=0.1868`) | -0.33% med |
+| **S&P 500 EW Alpha vs `^GSPC`** | **+0.30% med** / 70.4% beat (**`p=0.0140`**) | +0.09% med / 63.0% beat (`p=0.0741`) | Alpha weakens Monday |
+| **Stocks with Positive Median (%)** | **89.7% / 87.7% / 91.4%** (DJIA / NDX / S&P) | 72.4% / 76.5% / 70.1% (DJIA / NDX / S&P) | -11 to -21 pp breadth drop |
 
 ---
 
-## 🔍 Stock-Level Transitions: Who Strengthens vs. Who Fades Over the Weekend?
+## 🔍 Stock-Level Transitions & 2026 Real-World Contrast
 
-### Stocks That Strengthen Through Cyber Monday
-| Symbol | Index | Thanksgiving (`Fri Close`) | Cyber Monday (`Mon Close`) | Empirical Interpretation |
+### Historical Weekend Strengtheners vs. Faders (`2000–2026`)
+| Symbol | Index | Thanksgiving (`Fri Close`) | Cyber Monday (`Mon Close`) | Pattern |
 | :--- | :--- | :--- | :--- | :--- |
-| **`AMZN`** | DJIA / NDX / S&P | +1.78% med, +2.22% mean, 76.9% WR, `sh=0.490` | **+1.72% med, +3.70% mean, 80.8% WR**, `sh=0.557` (`q=0.0086` DJIA) | Direct Cyber Monday retail catalyst lifts mean +1.48 pp and win rate |
-| **`MNST`** | NDX / S&P | +2.24% med, +2.47% mean, **84.6% WR**, `sh=0.529` | +1.68% med, +2.02% mean, **80.8% WR**, **`sh=0.597`** (`q=0.0488` NDX) | Lower Monday variance raises Sharpe ratio to highest in NDX/S&P |
-| **`PANW`** | NDX / S&P | +2.80% med (`n=14`), 71.4% WR | **+3.43% med, 85.7% WR**, `p=0.0520` | Cyber-security momentum strengthens (`2025: +2.54%` Fri) |
-| **`NUE`** | S&P 500 | +1.88% med, 69.2% WR, `sh=0.498` | **+2.19% med**, 69.2% WR, **`sh=0.571`** (`2025: +5.92%`) | Cyclical industrial follow-through (`p=0.0036`) |
-| **`AAPL`** | All 3 | **+2.27% med**, +1.83% mean, 69.2% WR, `sh=0.453` | +1.91% med, **+2.36% mean**, 69.2% WR, `sh=0.491` (`2025: +4.50%`) | Higher average upside on Cyber Monday despite slightly lower median |
+| **`AMZN`** | All 3 | +1.69% med, +2.05% mean, 74.1% WR, `sh=0.451` | **+1.65% med, +3.54% mean, 77.8% WR**, `sh=0.539` (`q=0.0133` DJIA) | Cyber Monday e-commerce catalyst adds +1.49 pp mean & WR |
+| **`PANW`** | NDX / S&P | +2.54% med (`n=15`), 73.3% WR | **+3.92% med, 86.7% WR**, `p=0.0319` (`2026: +11.65%` Mon) | Cyber-security momentum strengthens (+1.38% med, +13.4 pp WR) |
+| **`NUE`** | S&P 500 | +2.17% med, 70.4% WR, `sh=0.518` | **+2.30% med**, 70.4% WR, **`sh=0.606`** (`2026: +5.08%`) | Lower Monday volatility lifts Sharpe (`p=0.0021`) |
+| **`HD`** | DJIA | **+1.50% med**, **77.8% WR**, `q=0.0406***` | +0.62% med, 59.3% WR, `sh=0.362` | Classic retail Friday peak (-0.88% med, -18.5 pp WR) |
+| **`NKE`** | DJIA | **+1.18% med**, **77.8% WR**, `q=0.0406***` | +0.24% med, 70.4% WR (`2026: +11.84%` → `+8.69%`) | Peaks on Black Friday in typical years |
+| **`INTU`** | NDX / S&P | -0.76% med, -1.51% mean, 44.4% WR | **-1.18% med, -1.78% mean**, 40.7% WR | Consistent multi-index underperformer |
 
-### Stocks That Fade or Deteriorate After Black Friday
-| Symbol | Index | Thanksgiving (`Fri Close`) | Cyber Monday (`Mon Close`) | Net Change |
-| :--- | :--- | :--- | :--- | :--- |
-| **`HD`** | DJIA | **+1.38% med**, 76.9% WR, `sh=0.417` | +0.61% med, 57.7% WR, `sh=0.324` | Classic retail fade (-0.77% med, -19.2 pp WR) |
-| **`NKE`** | DJIA | **+1.16% med**, 76.9% WR, `sh=0.386` | +0.17% med, 69.2% WR (`2025: +5.28%` exception) | Median shrinks -0.99% on typical Mondays |
-| **`DE`** | S&P 500 | +2.67% med, +2.60% mean, 61.5% WR | +2.18% med, +2.29% mean | Modest giveback (-0.49% med) |
-| **`GS`** | DJIA | -0.04% med, 46.2% WR | **-0.48% med**, 38.5% WR | Financials underperform (`JPM` -0.04% → -0.41%) |
-| **`CRM`** | All 3 | -0.33% med, 40.9% WR (`n=22`) | **-1.17% med**, 36.4% WR | Deepens median loss (-0.84%) |
-| **`INTU`** | NDX / S&P | -0.80% med, -1.54% mean | **-1.04% med, -1.80% mean** | Persistent multi-index underperformer |
-
----
-
-## 📈 2025 Out-of-Sample & 2026 Decision Framework
-
-- **2025 Real-World Proof (`2025-11-24 → 2025-11-28` vs `2025-12-01`):**
-  - Broad Equal-Weighted indices peaked on Black Friday and eased by Cyber Monday: DJIA `+3.20% → +2.54%` (`90.0% → 80.0%` WR), NASDAQ-100 `+3.41% → +3.12%` (`86.3% → 82.1%` WR), S&P 500 `+2.61% → +1.94%` (`86.5% → 70.4%` WR).
-  - Benchmarks also peaked Friday: `^DJI +2.94% → +2.02%`, `^NDX +3.97% → +3.60%`, `^GSPC +3.20% → +2.65%`.
-  - Meanwhile `AMZN` (`+4.79% → +5.09%`) and `MNST` (`+3.86% → +5.19%`) gained incremental upside over Cyber Monday.
-
-### Practical Rule for Next Week (Thanksgiving 2026)
-1. **Default Index / Basket Exit → Black Friday (`Fri Nov 27, 2026, 1:00 PM ET`):** Best risk-adjusted breadth across all 3 universes (`QQQ`, `SPY`, or equal-weighted baskets).
-2. **Weekend Hold Exception → Cyber Monday (`Mon Nov 30, 2026, 4:00 PM ET`):** Justified empirically **only for selective leaders (`AMZN`, `MNST`)**, or tactical high-Sharpe names (`AVGO`, `AMAT`, `PANW`, `NUE`) — never for broad retail (`HD`, `NKE`), financials (`GS`, `JPM`), or enterprise software laggards (`INTU`, `CRM`).
+### 2026 Exception Note (`2026-11-23 → 2026-11-27` vs `2026-11-30`)
+- While DJIA (`+3.71% → +3.44%`) and S&P 500 (`+2.78% → +2.62%`) EW averages trimmed slightly by Cyber Monday Close, win rates actually ticked **higher** (`86.7% → 90.0%` DJIA; `84.2% → 85.4%` S&P 500; `66.7% → 71.9%` NDX) as Monday's broad tech rebound lifted `^NDX` (`-0.61% → +0.66%`) and `^GSPC` (`+0.97% → +1.62%`).
+- Even with that 2026 nuance, the **27-year base rate still favors exiting broad index baskets at Black Friday Close** (`Fri Nov 26, 2027, 1:00 PM ET`), reserving weekend holds for selective catalysts (`AMZN`, `PANW`, `NUE`).

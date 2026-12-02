@@ -1,138 +1,81 @@
-# Exekutivní souhrn: Sezónní analýza amerických akcií kolem Dne díkůvzdání, Cyber Monday a Santa Claus Rally (2000–2025)
+# Exekutivní souhrn: Sezónní analýza amerických akcií kolem Dne díkůvzdání a Cyber Monday (2000–2026) & Santa Claus Rally (2000–2025)
 
-**Období analýzy:** 26 let (2000–2025), včetně samostatného vyhodnocení sezóny 2025 a kalendáře pro rok 2026  
-**Datum aktualizace:** 17. listopadu 2026  
-**Analyzovaná univerza:** 297 unikátních akcií napříč indexy DJIA (30), NASDAQ-100 (98) a S&P 500 (269 definovaných; 262 unikátních hodnocených)  
-**Celkový objem dat:** 8 730 (Thanksgiving / Cyber Monday) a 8 742 (Santa Rally) pozorování akcie-rok
-
----
-
-## 🎯 Hlavní závěry pro investory a výzkumníky
-
-Rozšířená a metodologicky zpřísněná 26letá studie (2000–2025) potvrzuje **statisticky významnou sezónní anomálii na úrovni rovnovážně vážených (Equal-Weighted, EW) portfolií**, zatímco na úrovni jednotlivých akcií zůstává po korekci na mnohonásobné testování (Benjamini-Hochberg FDR, $q < 0.05$) statisticky průkazný pouze úzký výběr titulů ve správných kalendářních oknech:
-
-1. **Thanksgiving Rally (`days_before=3, days_after=1`, Po Open → Black Friday Close):**
-   - **Silný plošný efekt:** Kladný historický medián má **86.2 %** akcií v DJIA (`25/29`), **90.1 %** v NASDAQ-100 (`73/81`) a **90.5 %** v S&P 500 (`219/242`).
-   - **Portfoliová významnost potvrzena:** Všechna tři EW portfolia vykazují statisticky významné kladné výnosy (jednostranný Wilcoxonův test: DJIA `p = 0.0110`, NASDAQ-100 `p = 0.0279`, S&P 500 `p = 0.0279`) a překonávají i kapitalizačně vážené benchmarky (`^DJI` alfa `p = 0.0167`, `^GSPC` alfa `p = 0.0247`).
-   - **Jednotlivé akcie:** Žádná jednotlivá akcie nedosahuje po FDR korekci hranice `q < 0.05` (nejblíže v DJIA: `AAPL`, `AMZN`, `HD`, `NKE`, `MCD`, `WMT` s `q = 0.0571`). To znamená, že v tradičním týdnu Dne díkůvzdání je edge především **široce tržní / sektorový**.
-
-2. **Cyber Monday (`days_before=3, days_after=2`, Po Open → Cyber Monday Close):**
-   - **Faktická oprava okna:** Dřívější analýzy používaly `days_after=4` (středa dva dny po Cyber Monday). Protože `shift_business_days()` počítá **obchodní dny NYSE**, skutečné uzavření v den Cyber Monday je `days_after=2`.
-   - **Vrchol v pátek, konsolidace v pondělí:** Prodloužení z Black Friday do Cyber Monday snižuje medián širokých indexů (`^DJI`: `+0.72% → +0.25%`, `^NDX`: `+1.12% → +0.47%`, `^GSPC`: `+0.71% → +0.31%`), ale odhaluje **2 unikátní statisticky významné lídry napříč trhem (`q < 0.05`)**:
-     - **`AMZN`:** medián `+1.72%`, průměr `+3.70%`, win rate **`80.8 %`** (`21/26`), Wilcoxon `p = 0.0003` (DJIA `q = 0.0086`, NASDAQ-100 `q = 0.0239`).
-     - **`MNST`:** medián `+1.68%`, průměr `+2.02%`, win rate **`80.8 %`** (`21/26`), Wilcoxon `p = 0.0012` (NASDAQ-100 `q = 0.0488`).
-
-3. **Santa Claus Rally (posledních 5 obchodních dnů roku + první 2 dny nového roku):**
-   - **Nejsilnější individuální i portfoliová významnost:** Po zavedení pravidla NYSE Rule 7.2 (`sunday_to_monday` pro Nový rok v sobotu) a zvláštních uzavírek NYSE je **7 z 29 hodnocených titulů DJIA (`24.1 %`) statisticky významných po FDR korekci**: `DIS` (`q=0.0257`), `JPM` (`q=0.0257`), `V`, `CVX`, `VZ`, `MRK`, `WMT` (všechny `q=0.0489`).
-   - EW portfolio DJIA dosahuje win rate **`80.8 %`** (`p = 0.0088`) a poráží samotný index `^DJI` v `73.1 %` let (`p = 0.0006`).
-
-4. **Out-of-sample validace 2025:** Sezóna Thanksgiving 2025 patřila mezi historicky nejsilnější roky (EW průměr: DJIA **`+3.20 %`**, NASDAQ-100 **`+3.41 %`**, S&P 500 **`+2.61 %`**, úspěšnost `86–90 %`). Cyber Monday přinesl u vybraných lídrů `AMZN +5.09 %` a `MNST +5.19 %`. V Santa Rally 2025 zakončilo všech **7 ze 7** statisticky významných akcií DJIA v zisku (průměr `+2.40 %`, v čele s `CVX +8.96 %`).
+**Období analýzy:** 27 let (**2000–2026**) pro Thanksgiving a Cyber Monday; 26 let (**2000–2025**) pro Santa Claus Rally  
+**Datum aktualizace:** 2. prosince 2026  
+**Analyzovaná univerza:** 297 unikátních definovaných akcií napříč indexy DJIA (30), NASDAQ-100 (98) a S&P 500 (269; 264 unikátních hodnocených v Thanksgiving/Cyber Monday)  
+**Celkový objem dat:** 9 116 (Thanksgiving / Cyber Monday) a 8 742 (Santa Rally) pozorování akcie-rok
 
 ---
 
-## 📊 Souhrnné výsledky všech 3 oken (2000–2025, 26 let)
+## 🎯 Hlavní závěry po započtení sezóny 2026
 
-### A. Srovnání indexů a Equal-Weighted portfolií
+Doplnění čerstvě uzavřené sezóny **2026** (`2026-11-23 → 2026-11-30`) posunulo několik klíčových blue chips v indexu DJIA pod přísnou hranici Benjamini-Hochbergovy FDR korekce ($q < 0.05$) a současně potvrdilo statistickou významnost u všech tří rovnovážně vážených (EW) portfolií i pro okno Cyber Monday:
 
-| Okno & Index | Hodnocené akcie (`n ≥ min`) | Kladný medián (%) | EW Portfolio Medián / Průměr | EW Win Rate | EW Wilcoxon `p` | BH Signifikantní (`q < 0.05`) | Benchmark Medián (`p`) | EW Alfa beat rate (`p`) |
+1. **Thanksgiving Rally (`days_before=3, days_after=1`, Po Open → Black Friday Close 13:00 ET, 2000–2026):**
+   - **Průlom v DJIA — 6 individuálně významných titulů (`20.7 %`):** Silné zisky v roce 2026 u **`NKE`** (`+11.84 %`), **`UNH`** (`+9.03 %`), **`HD`** (`+5.74 %`), **`WMT`** (`+5.12 %`), **`MCD`** (`+3.99 %`) a **`AAPL`** (`+3.07 %`) posunuly všech šest akcií pod $q < 0.05$ (`AAPL, HD, NKE, MCD, WMT` mají $q = 0.0406$; `UNH` má $q = 0.0451$).
+   - **Ještě silnější portfoliová významnost:** Kladný 27letý medián má **89.7 %** akcií v DJIA (`26/29`), **87.7 %** v NASDAQ-100 (`71/81`) a **91.4 %** v S&P 500 (`223/244`). Všechna tři EW portfolia drží úspěšnost **74.1 %** (`20 z 27` let) se silnějšími p-hodnotami: DJIA (**`p = 0.0065`**), NASDAQ-100 (**`p = 0.0205`**), S&P 500 (**`p = 0.0181`**).
+   - **Silná rovnovážná alfa:** EW koše statisticky významně porážejí kapitalizačně/cenově vážené benchmarky `^DJI` (**`p = 0.0093`**, v `70.4 %` let) a `^GSPC` (**`p = 0.0140`**, v `70.4 %` let).
+
+2. **Cyber Monday (`days_before=3, days_after=2`, Po Open → Cyber Monday Close 16:00 ET, 2000–2026):**
+   - **Všechna 3 EW portfolia nyní významná (`p < 0.05`):** Mimořádně silný pondělní závěr v roce 2026 (`DJIA +3.44 %`, `S&P 500 +2.62 %`, `NDX +1.86 %`) dostal pod hladinu `p < 0.05` všechna tři EW portfolia (`p = 0.0346` DJIA, `p = 0.0170` NDX, `p = 0.0477` S&P 500), ačkoliv mediánové výnosy širokých indexů stále dosahují zhruba poloviny pátečních hodnot (`^DJI` +0.80 % → +0.26 %, `^NDX` +1.11 % → +0.60 %, `^GSPC` +0.76 % → +0.43 %).
+   - **`AMZN` jediným FDR-signifikantním lídrem ($q < 0.05$):** I přes mírný pokles `-0.58 %` v roce 2026 si **`AMZN`** drží statistickou průkaznost v **DJIA ($q = 0.0133$)** i v **NASDAQ-100 ($q = 0.0373$)** (medián `+1.65 %`, průměr `+3.54 %`, win rate `77.8 %`, Wilcoxon `p = 0.0005`). `MNST` po ztrátě `-3.31 %` v roce 2026 klesl mimo FDR hranici ($q = 0.1512$ v NDX).
+
+3. **Rok 2026 v praxi — rotace do hodnoty a šíře trhu (`2026-11-23 → 2026-11-30`):**
+   - Na rozdíl od roku 2025 (taženého polovodiči) přinesl rok 2026 drtivou převahu DJIA a širokého rovnovážného koše nad váženým technologickým indexem: **DJIA EW vyskočil `+3.71 %`** (`86.7 %` WR, 2. nejlepší rok od r. 2000) a **S&P 500 EW `+2.78 %`** (`84.2 %` WR), zatímco **`^NDX` (`-0.61 %`) a `QQQ` (`-0.76 %`)** do Černého pátku ztrácely kvůli propadům čipů (`NVDA -9.91 %`, `LRCX -11.27 %`, `AMD -10.98 %`, `ADI -10.34 %`). Do pondělního Cyber Monday pak technologie část ztrát smazaly a DJIA zaznamenal **historicky #1 nejlepší Cyber Monday od r. 2000 (`+3.44 %`, `90.0 %` WR)**.
+
+4. **Nadcházející Santa Claus Rally (`2026-12-24 → 2027-01-05`, základna 2000–2025):**
+   - **7 z 29 akcií DJIA (`24.1 %`)** drží BH významnost ($q < 0.05$): `DIS` ($q=0.0257$), `JPM` ($q=0.0257$), `V`, `CVX`, `VZ`, `MRK`, `WMT` ($q=0.0489$), při úspěšnosti EW portfolia DJIA **`80.8 %`** (`p = 0.0088`).
+
+---
+
+## 📊 Souhrnné výsledky všech 3 oken
+
+| Okno & Index | Hodnocené / Vesmír | Kladný medián (%) | EW Portfolio Med / Průměr | EW Win Rate | EW Wilcoxon `p` | BH Signifikantní ($q < 0.05$) | Benchmark Medián (`p`) | EW Alfa beat rate (`p`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Thanksgiving — DJIA** | 29 / 30 | 25 (86.2 %) | **+0.79 %** / +0.86 % | 73.1 % | **0.0110** | 0 | `^DJI` +0.72 % (`0.0907`) | **69.2 %** (`0.0167`) |
-| **Thanksgiving — NASDAQ-100** | 81 / 98 | 73 (90.1 %) | **+1.28 %** / +1.01 % | 73.1 % | **0.0279** | 0 | `^NDX` +1.12 % (`0.0334`) | 61.5 % (`0.0825`) |
-| **Thanksgiving — S&P 500** | 242 / 269 | 219 (90.5 %) | **+0.73 %** / +0.99 % | 73.1 % | **0.0279** | 0 | `^GSPC` +0.71 % (`0.0714`) | **69.2 %** (`0.0247`) |
-| **Cyber Monday — DJIA** | 29 / 30 | 19 (65.5 %) | +0.53 % / +0.45 % | 61.5 % | 0.0582 | **1 (`AMZN`)** | `^DJI` +0.25 % (`0.3355`) | **65.4 %** (`0.0055`) |
-| **Cyber Monday — NASDAQ-100** | 81 / 98 | 59 (72.8 %) | **+0.70 %** / +0.72 % | 69.2 % | **0.0279** | **2 (`AMZN`, `MNST`)** | `^NDX` +0.47 % (`0.1236`) | 50.0 % (`0.2187`) |
-| **Cyber Monday — S&P 500** | 242 / 269 | 151 (62.4 %) | +0.40 % / +0.39 % | 61.5 % | 0.0750 | 0 (`AMZN` `0.0715`) | `^GSPC` +0.31 % (`0.2496`) | 61.5 % (`0.1135`) |
-| **Santa Rally — DJIA** | 29 / 30 | 23 (79.3 %) | **+0.90 %** / +1.10 % | **80.8 %** | **0.0088** | **7 (24.1 %)** | `^DJI` +0.97 % (`0.0179`) | **73.1 %** (`0.0006`) |
-| **Santa Rally — NASDAQ-100** | 72 / 98 | 50 (69.4 %) | +0.79 % / +1.09 % | 73.1 % | 0.0553 | 0 | `^NDX` +0.76 % (`0.1135`) | 53.8 % (`0.3264`) |
-| **Santa Rally — S&P 500** | 227 / 269 | 169 (74.4 %) | **+0.87 %** / +0.93 % | **80.8 %** | **0.0167** | 0 | `^GSPC` +0.94 % (`0.0355`) | 61.5 % (`0.1638`) |
+| **Thanksgiving — DJIA (27 let)** | 29 / 30 | 26 (89.7 %) | **+0.80 %** / +0.97 % | **74.1 %** | **0.0065** | **6** (`AAPL,HD,NKE,MCD,WMT,UNH`) | `^DJI` +0.80 % (`0.0613`) | **70.4 %** (**`0.0093`**) |
+| **Thanksgiving — NASDAQ-100 (27 let)** | 81 / 98 | 71 (87.7 %) | **+1.29 %** / +1.04 % | **74.1 %** | **0.0205** | 0 (`MNST,AAPL,ROST` `0.0973`) | `^NDX` +1.11 % (**`0.0366`**) | 63.0 % (`0.0502`) |
+| **Thanksgiving — S&P 500 (27 let)** | 244 / 269 | 223 (91.4 %) | **+0.76 %** / +1.06 % | **74.1 %** | **0.0181** | 0 (`KMB,SHW` `0.0845`) | `^GSPC` +0.76 % (`0.0555`) | **70.4 %** (**`0.0140`**) |
+| **Cyber Monday — DJIA (27 let)** | 29 / 30 | 21 (72.4 %) | **+0.60 %** / +0.57 % | 63.0 % | **0.0346** | **1 (`AMZN`)** | `^DJI` +0.26 % (`0.2423`) | **66.7 %** (**`0.0038`**) |
+| **Cyber Monday — NASDAQ-100 (27 let)** | 81 / 98 | 62 (76.5 %) | **+0.71 %** / +0.76 % | 70.4 % | **0.0170** | **1 (`AMZN`)** | `^NDX` +0.60 % (`0.1054`) | 51.9 % (`0.1450`) |
+| **Cyber Monday — S&P 500 (27 let)** | 244 / 269 | 171 (70.1 %) | **+0.65 %** / +0.48 % | 63.0 % | **0.0477** | 0 (`AMZN` `0.1122`) | `^GSPC` +0.43 % (`0.1868`) | 63.0 % (`0.0741`) |
+| **Santa Rally — DJIA (26 let)** | 29 / 30 | 23 (79.3 %) | **+0.90 %** / +1.10 % | **80.8 %** | **0.0088** | **7 (`DIS,JPM,V,CVX,VZ,MRK,WMT`)** | `^DJI` +0.97 % (**`0.0179`**) | **73.1 %** (**`0.0006`**) |
+| **Santa Rally — NASDAQ-100 (26 let)** | 72 / 98 | 50 (69.4 %) | +0.79 % / +1.09 % | 73.1 % | 0.0553 | 0 | `^NDX` +0.76 % (`0.1135`) | 53.8 % (`0.3264`) |
+| **Santa Rally — S&P 500 (26 let)** | 227 / 269 | 169 (74.4 %) | **+0.87 %** / +0.93 % | **80.8 %** | **0.0167** | 0 | `^GSPC` +0.94 % (**`0.0355`**) | 61.5 % (`0.1638`) |
 
-*Poznámka k minimálnímu počtu obchodů: `min_trades=15` pro DJIA a Santa Rally (všechny indexy), `min_trades=10` pro Thanksgiving a Cyber Monday u NASDAQ-100 / S&P 500. ETF benchmarky pro srovnání: `SPY` (Thanksgiving med `+0.62%`, WR `69.2%`, `p=0.0679`; Cyber med `+0.28%`, `p=0.1833`; Santa med `+0.98%`, WR `73.1%`, `p=0.0279`) a `QQQ` (Thanksgiving med `+1.06%`, `p=0.0376`; Cyber med `+0.71%`, `p=0.0994`; Santa med `+0.87%`, `p=0.0825`).*
-
----
-
-## 🏆 Nejsilnější a nejslabší tituly napříč okny (2000–2025)
-
-### 1. Thanksgiving (Po Open → Black Friday Close)
-- **Nejvyšší konzistence / Sharpe napříč trhem (`n=26`, s výjimkou `GOOGL n=22`, `KHC n=11`):**
-  - `MNST`: medián `+2.24 %`, průměr `+2.47 %`, **win rate `84.6 %`** (`22/26`), Sharpe `0.529`, `p_wilcox=0.0013`
-  - `GOOGL`: medián `+1.52 %`, průměr `+1.79 %`, **win rate `81.8 %`** (`18/22`), Sharpe `0.470`, `p_wilcox=0.0126`
-  - `SHW`: medián `+1.40 %`, průměr `+1.64 %`, **win rate `80.8 %`** (`21/26`), Sharpe `0.641`, `p_wilcox=0.0013`
-  - `ASML`: medián `+1.62 %`, průměr `+1.39 %`, **win rate `80.8 %`** (`21/26`), Sharpe `0.336`, `p_wilcox=0.0102`
-  - `KMB`: medián `+1.05 %`, průměr `+1.05 %`, win rate `76.9 %`, **Sharpe `0.712`** (nejvyšší v S&P 500), `p_wilcox=0.0008`
-  - `AMZN`: medián `+1.78 %`, průměr `+2.22 %`, win rate `76.9 %`, Sharpe `0.490`, `p_wilcox=0.0095` (DJIA `q=0.0571`)
-  - `HD` / `NKE`: oba `76.9 %` win rate, medián `+1.38 %` resp. `+1.16 %` (DJIA `q=0.0571`)
-- **Nejvyšší mediány v indexech:** DJIA `AAPL +2.27 %`; NASDAQ-100 `ENPH +3.62 %` (`n=14`), `PANW +2.80 %` (`n=14`), `AVGO +2.49 %` (`n=17`), `AMAT +2.31 %`; S&P 500 `SHOP +3.87 %` (`n=11`), `DE +2.67 %` (`n=26`).
-- **Dlouhodobě nejslabší tituly (doporučení vyhnout se):** `INTU` (`-0.80 %`, průměr `-1.54 %`), `PYPL` (`-1.38 %`, `n=11`), `JD` (`-0.59 %`, `n=12`), `CMCSA` (`-0.53 %`), `CRM` (`-0.33 %`, `n=22`), `JNJ` (`-0.20 %`, `34.6 %` WR).
-
-### 2. Cyber Monday (Po Open → Cyber Monday Close, `days_after=2`)
-- **Statisticky významné po FDR (`q < 0.05`):**
-  - `AMZN` (`n=26`): medián `+1.72 %`, průměr `+3.70 %`, win rate `80.8 %`, Sharpe `0.557`, `p=0.0003` (DJIA `q=0.0086`, NDX `q=0.0239`).
-  - `MNST` (`n=26`): medián `+1.68 %`, průměr `+2.02 %`, win rate `80.8 %`, Sharpe `0.597`, `p=0.0012` (NDX `q=0.0488`).
-- **Další silní kandidáti bez FDR průkaznosti:** `PANW` (`+3.43 %`, `85.7 %` WR, `n=14`), `AVGO` (`+2.06 %`, `70.6 %` WR, `sh=0.590`, `n=17`), `NUE` (`+2.19 %`, `sh=0.571`, `n=26`), `AMAT` (`+1.45 %`, `73.1 %` WR, `sh=0.546`), `TMO` (`+1.28 %`, `76.9 %` WR, `sh=0.505`), `AAPL` (`+1.91 %`, `sh=0.491`).
-- **Nejslabší na Cyber Monday:** `JD` (`-2.06 %`), `FANG` (`-1.81 %`), `DVN` (`-1.77 %`), `CRM` (`-1.17 %`), `INTU` (`-1.04 %`, průměr `-1.80 %`).
-
-### 3. Santa Claus Rally (DJIA 7 významných titulů, `n=26` kromě `V n=18`)
-- `DIS`: medián `+2.32 %`, průměr `+2.36 %`, WR `73.1 %`, Sharpe `0.627`, `q = 0.0257`
-- `JPM`: medián `+2.13 %`, průměr `+2.40 %`, WR `73.1 %`, Sharpe `0.648`, `q = 0.0257`
-- `V`: medián `+1.28 %`, průměr `+1.35 %`, WR `77.8 %`, Sharpe `0.597`, `q = 0.0489`
-- `CVX`: medián `+1.27 %`, průměr `+1.78 %`, WR `76.9 %`, Sharpe `0.453`, `q = 0.0489`
-- `VZ`: medián `+1.19 %`, průměr `+1.75 %`, WR `61.5 %`, Sharpe `0.545`, `q = 0.0489`
-- `MRK`: medián `+1.03 %`, průměr `+1.29 %`, WR `73.1 %`, Sharpe `0.445`, `q = 0.0489`
-- `WMT`: medián `+0.85 %`, průměr `+1.33 %`, WR `76.9 %`, Sharpe `0.387`, `q = 0.0489`
-- V S&P 500 měly nejvyšší Sharpe bez dosažení `q < 0.05` (velká penalizace 227 testů): `KMI` (`n=15`, `sh=0.802`, `86.7 %` WR, `+2.31 %`), `JPM` (`0.648`), `DIS` (`0.627`), `WMB` (`0.598`, `+3.20 %`), `V` (`0.597`).
+*ETF benchmarky (`2000–2026`): `SPY` (Thanksgiving med `+0.59 %`, WR `70.4 %`, `p=0.0583`; Cyber med `+0.32 %`, `p=0.1396`) a `QQQ` (Thanksgiving med `+1.01 %`, **`p=0.0407`**; Cyber med `+0.63 %`, `p=0.0888`).*
 
 ---
 
-## 📈 Samostatné vyhodnocení sezóny 2025 (Out-of-Sample Validace)
+## 🏆 Nejsilnější a nejslabší tituly (2000–2026)
 
-Sezóna 2025 proběhla po publikaci původní 25leté studie a slouží jako čistý **out-of-sample test**:
-
-| Okno 2025 (Přesná data) | Index | Počet akcií | EW Průměr | EW Medián | Win Rate | Benchmark 2025 | Nejlepší tituly 2025 | Nejslabší tituly 2025 |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
-| **Thanksgiving**<br>`2025-11-24 → 2025-11-28` | DJIA | 30 | **+3.20 %** | **+2.90 %** | **90.0 %** | `^DJI` +2.94 % / `SPY` +3.12 % | `INTC` +15.99 %, `DOW` +9.03 %, `GS` +6.09 % | `PG` -1.29 %, `VZ` -0.58 %, `KO` -0.05 % |
-| **Thanksgiving**<br>`2025-11-24 → 2025-11-28` | NASDAQ-100 | 95 | **+3.41 %** | **+2.71 %** | **86.3 %** | `^NDX` +3.97 % / `QQQ` +4.03 % | `INTC` +15.99 %, `AVGO` +15.88 %, `MRVL` +13.90 % | `ZS` -9.86 %, `INTU` -4.70 %, `WDAY` -4.48 % |
-| **Thanksgiving**<br>`2025-11-24 → 2025-11-28` | S&P 500 | 260 | **+2.61 %** | **+2.18 %** | **86.5 %** | `^GSPC` +3.20 % / `SPY` +3.12 % | `INTC` +15.99 %, `AVGO` +15.88 %, `MRVL` +13.90 % | `ZS` -9.86 %, `DE` -4.94 %, `INTU` -4.70 % |
-| **Cyber Monday**<br>`2025-11-24 → 2025-12-01` | DJIA | 30 | +2.54 % | +2.29 % | 80.0 % | `^DJI` +2.02 % / `SPY` +2.65 % | `INTC` +14.41 %, `DOW` +8.98 %, `WMT` +5.86 % | `PG` -1.77 %, `VZ` -1.48 %, `MCD` -1.16 % |
-| **Cyber Monday**<br>`2025-11-24 → 2025-12-01` | NASDAQ-100 | 95 | +3.12 % | +2.41 % | 82.1 % | `^NDX` +3.60 % / `QQQ` +3.68 % | `MRVL` +16.07 %, `INTC` +14.41 %, `AMAT` +14.31 % | `ZS` -12.80 %, `WDAY` -5.48 %, `INTU` -5.07 % |
-| **Cyber Monday**<br>`2025-11-24 → 2025-12-01` | S&P 500 | 260 | +1.94 % | +1.44 % | 70.4 % | `^GSPC` +2.65 % / `SPY` +2.65 % | `MRVL` +16.07 %, `INTC` +14.41 %, `AMAT` +14.31 % | `ZS` -12.80 %, `WDAY` -5.48 %, `INTU` -5.07 % |
-| **Santa Rally**<br>`2025-12-24 → 2026-01-05` | DJIA | 30 | +1.57 % | +0.58 % | 56.7 % | `^DJI` +1.14 % / `SPY` -0.03 % | `INTC` +11.94 %, `NKE` +9.60 %, `CVX` +8.96 % | `MCD` -3.48 %, `AMGN` -3.02 %, `IBM` -2.89 % |
-| **Santa Rally**<br>`2025-12-24 → 2026-01-05` | NASDAQ-100 | 95 | +0.35 % | -0.25 % | 47.4 % | `^NDX` -0.71 % / `QQQ` -0.64 % | `ASML` +15.89 %, `MU` +12.33 %, `INTC` +11.94 % | `PLTR` -9.90 %, `TSLA` -7.54 %, `GILD` -5.89 % |
-| **Santa Rally**<br>`2025-12-24 → 2026-01-05` | S&P 500 | 260 | +0.82 % | +0.49 % | 57.7 % | `^GSPC` -0.04 % / `SPY` -0.03 % | `SLB` +14.75 %, `HAL` +13.31 %, `MU` +12.33 % | `PLTR` -9.90 %, `TSLA` -7.54 %, `DOCU` -6.43 % |
-
-### Validace historických výběrů v roce 2025
-- **Konzervativní koš Thanksgiving (`MNST, AMZN, HD, NKE, VEEV, SHW, GOOGL, ROST`):** průměr **`+2.62 %`**, medián `+3.15 %`, win rate **`87.5 %`** (`7/8`; pouze `VEEV -1.88 %`).
-- **Dynamický koš Thanksgiving (`AVGO +15.88%, AMAT +13.19%, ENPH +7.45%, SHOP +6.46%, PANW +2.54%, DE -4.94%`):** win rate **`83.3 %`** (`5/6`).
-- **Signifikantní lídři Cyber Monday (`AMZN +5.09%`, `MNST +5.19%`):** průměr **`+5.14 %`**, win rate **`100 %`** (`2/2`), přičemž překonali široký trh i navzdory poklesu celkového mediánu v pondělí.
-- **Signifikantní lídři Santa Rally DJIA (7/7 kladných, `100 %` win rate):** `CVX +8.96 %`, `JPM +2.39 %`, `MRK +1.96 %`, `WMT +1.63 %`, `DIS +1.00 %`, `VZ +0.75 %`, `V +0.12 %` (průměr **`+2.40 %`**, medián `+1.63 %`, výrazně nad `SPY -0.03 %`).
-- **Dlouhodobí poražení opět zklamali:** `INTU` spadl `-4.70 %` na Thanksgiving a `-5.07 %` na Cyber Monday; `PG` klesl `-1.29 %` / `-1.77 %`.
+- **6 BH-signifikantních titulů DJIA na Thanksgiving ($q < 0.05$, `n=27`):** `AAPL` (`+2.54 %`, WR `70.4 %`, `q=0.0406`), `HD` (`+1.50 %`, WR `77.8 %`, `q=0.0406`), `UNH` (`+1.40 %`, WR `74.1 %`, `q=0.0451`), `NKE` (`+1.18 %`, WR `77.8 %`, `q=0.0406`), `MCD` (`+0.92 %`, WR `74.1 %`, Sharpe `0.490`, `q=0.0406`), `WMT` (`+0.84 %`, WR `66.7 %`, `q=0.0406`).
+- **Konzistence a Sharpe lídři (NDX / S&P 500):** `MNST` (`81.5 %` WR, `+2.02 %`), `SHW` (`81.5 %` WR, Sharpe `0.682`), `GOOGL` (`78.3 %` WR, `n=23`), `ROST` (`77.8 %` WR), `ASML` (`77.8 %` WR), `KMB` (`77.8 %` WR, Sharpe **`0.751`**), `LMT` (`74.1 %` WR, Sharpe `0.560`), `DE` (`+3.08 %`, Sharpe `0.511`), `NUE` (`+2.17 %`, Sharpe `0.518`), `SHOP` (`+4.26 %`, `n=12`), `ENPH` (`+3.61 %`, `n=15`).
+- **Cyber Monday ($q < 0.05$):** **`AMZN`** (`+1.65 %` med, `+3.54 %` průměr, `77.8 %` WR, DJIA `q=0.0133`, NDX `q=0.0373`). Největší ne-FDR síla: `PANW` (`+3.92 %`, `86.7 %` WR), `DE` (`+2.44 %`), `NUE` (`+2.30 %`, Sharpe `0.606`), `AVGO` (`+1.93 %`, `72.2 %` WR, Sharpe `0.589`).
+- **Dlouhodobý propadák:** `INTU` (`-0.76 %` Thanksgiving, `-1.18 %` Cyber Monday).
 
 ---
 
-## 📅 Shrnutí a obchodní plán pro Thanksgiving 2026 (příští týden)
+## 📈 Samostatné vyhodnocení sezóny 2026
 
-**Den díkůvzdání 2026 připadá na čtvrtek 26. listopadu 2026 (NYSE uzavřena).** Všechna obchodní okna dle platného NYSE kalendáře:
+| Okno 2026 | Index | Pozorováno | EW Průměr | EW Medián | Win Rate | Benchmark 2026 | Nejlepší tituly 2026 | Nejslabší tituly 2026 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- | :--- |
+| **Thanksgiving**<br>`2026-11-23 → 2026-11-27` | DJIA | 30 | **+3.71 %** | **+3.41 %** | **86.7 %** | `^DJI` +3.12 % / `SPY` +0.55 % | `NKE` +11.84 %, `UNH` +9.03 %, `CRM` +8.13 % | `INTC` -2.83 %, `MSFT` -2.61 %, `AMZN` -2.36 % |
+| **Thanksgiving**<br>`2026-11-23 → 2026-11-27` | NASDAQ-100 | 96 | **+1.81 %** | **+2.69 %** | 66.7 % | `^NDX` -0.61 % / `QQQ` -0.76 % | `CHTR` +20.66 %, `CSGP` +19.10 %, `MRNA` +11.37 % | `LRCX` -11.27 %, `AMD` -10.98 %, `ADI` -10.34 % |
+| **Thanksgiving**<br>`2026-11-23 → 2026-11-27` | S&P 500 | 260 | **+2.78 %** | **+3.15 %** | **84.2 %** | `^GSPC` +0.97 % / `SPY` +0.55 % | `CHTR` +20.66 %, `NKE` +11.84 %, `TTWO` +9.78 % | `LRCX` -11.27 %, `AMD` -10.98 %, `ADI` -10.34 % |
+| **Cyber Monday**<br>`2026-11-23 → 2026-11-30` | DJIA | 30 | **+3.44 %** | **+3.03 %** | **90.0 %** | `^DJI` +3.22 % / `SPY` +1.19 % | `UNH` +10.19 %, `DIS` +8.91 %, `NKE` +8.69 % | `MSFT` -3.73 %, `AMZN` -0.58 %, `GS` -0.06 % |
+| **Cyber Monday**<br>`2026-11-23 → 2026-11-30` | NASDAQ-100 | 96 | +1.86 % | +2.07 % | 71.9 % | `^NDX` +0.66 % / `QQQ` +0.33 % | `MRNA` +18.75 %, `CHTR` +17.81 %, `CSGP` +13.71 % | `ANSS` -18.31 %, `AMD` -10.30 %, `SMCI` -9.48 % |
+| **Cyber Monday**<br>`2026-11-23 → 2026-11-30` | S&P 500 | 260 | **+2.62 %** | **+2.55 %** | **85.4 %** | `^GSPC` +1.62 % / `SPY` +1.19 % | `CHTR` +17.81 %, `TTWO` +13.30 %, `PANW` +11.65 % | `AMD` -10.30 %, `ADI` -9.08 %, `LRCX` -8.79 % |
 
-| Strategie / Okno | Vstup (Open) | Výstup (Close) | Poznámka k hodinám NYSE (ET) | Historický profil (2000–2025) |
-| :--- | :---: | :---: | :--- | :--- |
-| **1. Thanksgiving Rally** (`days_before=3, days_after=1`) | **Po 23. 11. 2026** (09:30 ET) | **Pá 27. 11. 2026** (13:00 ET) | Čtvrtek 26. 11. zavřeno; Black Friday zkrácená seance do 13:00 ET | Široká tržní anomálie: `^NDX` +1.12 % (`p=0.0334`), EW portfolia `p ≤ 0.0279` |
-| **2. Cyber Monday Rally** (`days_before=3, days_after=2`) | **Po 23. 11. 2026** (09:30 ET) | **Po 30. 11. 2026** (16:00 ET) | Plné uzavření na konci pondělní seance Cyber Monday | Selektivní držení pouze pro `AMZN` a `MNST` (`q < 0.05`); indexy ztrácejí momentum |
-| **3. Santa Claus Rally** (`5 před + 2 po`) | **Čt 24. 12. 2026** (09:30 ET) | **Út 5. 1. 2027** (16:00 ET) | Štědrý den zkrácen do 13:00 ET; Nový rok 1. 1. 2027 (pátek) zavřeno | Nejsilnější v DJIA: 7 BH-významných akcií, EW WR `80.8 %` |
-
-### Praktické shrnutí pro týden od 23. 11. 2026
-1. **Široká expozice (Po 23. 11. Open → Pá 27. 11. 13:00 ET):** Historicky dává největší smysl **ukončit širokou indexovou expozici (`QQQ` / `SPY` / rovnovážný koš) v pátek na Black Friday Close** — průměrné i mediánové výnosy všech tří indexů byly v období 2000–2025 na Black Friday vyšší než po víkendu na Cyber Monday (`^NDX` +1.12 % vs. +0.47 %, `^DJI` +0.72 % vs. +0.25 %).
-2. **Selektivní držení do Cyber Monday (Po 23. 11. → Po 30. 11. 16:00 ET):** Statisicky obhajitelné po BH korekci je držet přes víkend do Cyber Monday především **`AMZN`** (`80.8 %` WR, med `+1.72 %`) a **`MNST`** (`80.8 %` WR, med `+1.68 %`), případně zvážit širší technologicko-spotřebitelské lídry (`AVGO`, `AAPL`, `AMAT`, `NUE`) s nižší váhou.
-3. **Kvalita a konzistence pro Thanksgiving koš:**
-   - *Konzistence / nízké drawdowny:* `MNST` (WR 84.6 %), `GOOGL` (81.8 %), `SHW` (80.8 %, `sh=0.641`), `KMB` (`sh=0.712`), `ASML` (80.8 %), `AMZN` / `HD` / `NKE` (76.9 %).
-   - *Vyšší beta / růstový potenciál:* `AMAT` (+2.31 %, `n=26`), `AAPL` (+2.27 %, `n=26`), `AVGO` (+2.49 %, `n=17`), `DE` (+2.67 %, `n=26` — pozor na vyšší rozptyl, v roce 2025 `-4.94 %`).
-4. **Rizika a realistická omezení:**
-   - Data obsahují **survivorship bias** (dnešní složení indexů promítnuté zpět do roku 2000; 9 tickerů v S&P 500 a 3 v NASDAQ-100 nemají kompletní historii či jsou delistovány).
-   - Sezónní výnosy nejsou imunní vůči makroekonomickým šokům (např. listopad 2021 při variantě Omikron: `QQQ` / NASDAQ-100 EW `-3.79 %`, pouze `8.6 %` akcií v zisku).
-   - Black Friday končí ve **13:00 ET** s nižší likviditou a potenciálně širším bid-ask spreadem — při realizaci výstupu používejte limitní příkazy.
+- **Validace konzistentních titulů v roce 2026:** Všech **6 nově BH-signifikantních titulů DJIA** rostlo (`NKE +11.84 %`, `UNH +9.03 %`, `HD +5.74 %`, `WMT +5.12 %`, `MCD +3.99 %`, `AAPL +3.07 %`), stejně jako **`SHW` (`+5.23 %`)**, **`DE` (`+5.20 %`)**, **`SHOP` (`+4.64 %`)**, **`NUE` (`+4.22 %`)**, **`ROST` (`+3.16 %`)**, **`KMB` (`+2.89 %`)** a **`PANW` (`+11.65 %` do Cyber Monday)**. Naopak zaostaly **`AMZN` (`-2.36 %` / `-0.58 %`)**, **`MNST` (`-2.81 %` / `-3.31 %`)**, **`INTU` (`-0.76 %` / `-1.27 %`)** a loňští čipoví vítězové (`AMAT -8.49 %`, `NVDA -9.91 %`).
 
 ---
 
-## ⚠️ Metodologické poznámky a zřeknutí se odpovědnosti
+## 📅 Další kalendářní okna (Santa Rally 2026 & Thanksgiving 2027)
 
-- **Tento dokument slouží výhradně k výzkumným a vzdělávacím účelům; nepředstavuje investiční doporučení.**
-- Výpočty zohledňují zkrácené seance a svátky NYSE včetně Rule 7.2 (`sunday_to_monday`) a mimořádných uzavírek (`NYSE_SPECIAL_CLOSURES`), jednostranný Wilcoxonův test (medián > 0), t-test, Benjamini-Hochbergovu FDR korekci ($q < 0.05$) a 10 000 bootstrap vzorků pro intervaly spolehlivosti.
-- Kompletní technické reporty naleznete v [`STATISTICAL_RESULTS_SUMMARY.md`](STATISTICAL_RESULTS_SUMMARY.md), [`EXECUTIVE_SUMMARY.md`](EXECUTIVE_SUMMARY.md) a podadresářích `_thanks/`, `_cyberm/`, `_santa/`.
+| Strategie / Okno | Vstup (Open) | Výstup (Close) | Poznámka k hodinám NYSE (ET) |
+| :--- | :---: | :---: | :--- |
+| **Santa Claus Rally 2026–2027** (`5 před + 2 po`) | **Čt 24. 12. 2026** (09:30 ET) | **Út 5. 1. 2027** (16:00 ET) | 24. 12. zkráceno do 13:00 ET; 1. 1. 2027 zavřeno |
+| **Thanksgiving Rally 2027** (`before=3, after=1`) | **Po 22. 11. 2027** (09:30 ET) | **Pá 26. 11. 2027** (13:00 ET) | Čt 25. 11. zavřeno; Black Friday do 13:00 ET |
+| **Cyber Monday 2027** (`before=3, after=2`) | **Po 22. 11. 2027** (09:30 ET) | **Po 29. 11. 2027** (16:00 ET) | Plná pondělní seance Cyber Monday |
+
+*Pouze pro výzkumné a vzdělávací účely; nejde o investiční doporučení.*
